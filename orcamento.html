@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador de Orçamentos | Deeclay Tools</title>
+
+<style>
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#08121f,#0f2a44,#123b5a);
+    color:#fff;
+    padding:30px 15px;
+}
+
+.container{
+    width:100%;
+    max-width:900px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#ffd54f;
+    font-size:34px;
+    margin-bottom:10px;
+    top:40px;
+    position:relative;
+}
+
+.subtitle{
+    text-align:center;
+    color:#cfe6ff;
+    margin-bottom:30px;
+    line-height:1.6;
+    top:30px;
+    position:relative;
+}
+}
+
+/* Cards */
+
+.card{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:20px;
+    backdrop-filter:blur(10px);
+}
+
+.card h2{
+    color:#36d399;
+    margin-bottom:18px;
+    font-size:20px;
+}
+
+/* Inputs */
+
+input,
+select{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    background:rgba(255,255,255,.08);
+    color:#fff;
+    font-size:15px;
+}
+
+input::placeholder{
+    color:#cfd8dc;
+}
+
+select option{
+    color:#000;
+}
+
+/* Botões */
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#36d399;
+    color:#08121f;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#2fc98d;
+    transform:translateY(-2px);
+}
+
+.print{
+    margin-top:20px;
+    background:#2962ff;
+    color:#fff;
+}
+
+.print:hover{
+    background:#1f55e5;
+}
+
+/* Resultado */
+
+.resultado{
+    margin-top:30px;
+    background:#fff;
+    color:#222;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+.cabecalho{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.cabecalho h2{
+    color:#0f2a44;
+}
+
+.resultado h3{
+    margin:20px 0 8px;
+    color:#0f2a44;
+}
+
+/* Tabela */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th{
+    background:#0f2a44;
+    color:#fff;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:center;
+}
+
+/* Totais */
+
+.totais{
+    margin-top:25px;
+    text-align:right;
+}
+
+.totais p{
+    font-size:17px;
+    margin-bottom:10px;
+}
+
+.totais h2{
+    color:#2e7d32;
+    margin-top:10px;
+}
+
+/* Observações */
+
+.obs{
+    margin-top:30px;
+    padding:15px;
+    background:#f5f5f5;
+    border-left:5px solid #36d399;
+    border-radius:8px;
+    color:#333;
+}
+
+.obs strong{
+    display:block;
+    margin-bottom:8px;
+}
+
+/* Linha */
+
+hr{
+    margin:20px 0;
+    border:none;
+    border-top:1px solid #ddd;
+}
+
+/* Impressão */
+
+@media print{
+
+    body{
+        background:#fff;
+        padding:0;
+    }
+
+    .card,
+    button,
+    h1,
+    .subtitle{
+        display:none;
+    }
+
+    .resultado{
+        box-shadow:none;
+        margin:0;
+        border-radius:0;
+    }
+}
+
+/* ================= BOTÃO VOLTAR ================= */
+
+.container{
+    position:relative;
+}
+
+.back-btn{
+    position:absolute;
+    left:0;
+    top:-10px;
+
+    width:42px;
+    height:42px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:12px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.15);
+
+    color:#cfe6ff;
+    font-size:18px;
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.back-btn:hover{
+    background:rgba(54,211,153,.15);
+    border-color:#36d399;
+    color:#36d399;
+    transform:scale(1.05);
+}
+
+
+/* ================= LOADING ================= */
+
+#loading{
+    position:fixed;
+    inset:0;
+
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    background:rgba(0,0,0,.65);
+    backdrop-filter:blur(8px);
+
+    z-index:9999;
+}
+
+.spinner{
+
+    width:60px;
+    height:60px;
+
+    border:5px solid rgba(255,255,255,.2);
+    border-top:5px solid #36d399;
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+}
+
+#loading p{
+    margin-top:15px;
+    color:#cfe6ff;
+    font-size:15px;
+}
+
+@keyframes spin{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+
+/* ================= RESPONSIVO ================= */
+
+@media(max-width:768px){
+
+    .container{
+        max-width:100%;
+    }
+
+    h1{
+        font-size:28px;
+    }
+
+    .subtitle{
+        font-size:13px;
+    }
+
+    .back-btn{
+
+        width:40px;
+        height:40px;
+
+        font-size:17px;
+
+        top:-5px;
+    }
+
+    table{
+        display:block;
+        overflow-x:auto;
+    }
+
+}
+
+@media(max-width:480px){
+
+    body{
+        padding:20px 12px;
+    }
+
+    h1{
+        font-size:24px;
+    }
+
+    .card{
+        padding:16px;
+    }
+
+    input,
+    select,
+    button{
+
+        font-size:15px;
+        padding:13px;
+
+    }
+
+    .resultado{
+
+        padding:18px;
+
+    }
+
+    .totais p{
+
+        font-size:15px;
+
+    }
+
+    .totais h2{
+
+        font-size:22px;
+
+    }
+
+}
+
+@media print{
+
+    #loading,
+    .back-btn{
+        display:none!important;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- BOTÃO VOLTAR -->
+    <div class="back-btn" onclick="goHome()">
+        ⬅
+    </div>
+
+    <h1 data-i18n="title">🧾 Gerador de Orçamentos</h1>
+
+    <p class="subtitle" data-i18n="subtitle">
+        Crie orçamentos profissionais em poucos minutos para clientes e empresas.
+    </p>
+
+    <!-- EMPRESA -->
+
+    <div class="card">
+
+        <h2 data-i18n="company_data">🏢 Dados da Empresa</h2>
+
+        <input
+        type="text"
+        id="empresa"
+        data-i18n-placeholder="company_name"
+        placeholder="Nome da empresa">
+
+        <input
+        type="text"
+        id="telefone"
+        data-i18n-placeholder="phone"
+        placeholder="Telefone">
+
+        <input
+        type="email"
+        id="email"
+        data-i18n-placeholder="email"
+        placeholder="E-mail (Opcional)">
+
+    </div>
+
+    <!-- CLIENTE -->
+
+    <div class="card">
+
+        <h2 data-i18n="client">👤 Cliente</h2>
+
+        <input
+        type="text"
+        id="cliente"
+        data-i18n-placeholder="client_name"
+        placeholder="Nome do cliente">
+
+    </div>
+
+    <!-- PRODUTO -->
+
+    <div class="card">
+
+        <h2 data-i18n="product">📦 Produto / Serviço</h2>
+
+        <input
+        type="text"
+        id="descricao"
+        data-i18n-placeholder="description"
+        placeholder="Descrição do produto ou serviço">
+
+        <input
+        type="number"
+        id="quantidade"
+        data-i18n-placeholder="quantity"
+        placeholder="Quantidade">
+
+        <input
+        type="number"
+        id="preco"
+        data-i18n-placeholder="price"
+        placeholder="Preço Unitário (Kz)">
+
+    </div>
+
+    <!-- IVA -->
+
+    <div class="card">
+
+        <h2 data-i18n="vat">🧮 IVA</h2>
+
+        <select id="iva">
+            <option value="0" data-i18n="vat0">
+                Sem IVA (0%)
+            </option>
+            <option value="14" data-i18n="vat14">
+                IVA Normal (14%)
+            </option>
+            <option value="isento" data-i18n="vat_free">
+                Isento de IVA
+            </option>
+
+        </select>
+
+    </div>
+
+    <!-- BOTÃO -->
+
+    <button onclick="gerarOrcamento()" data-i18n="generate">
+        Gerar Orçamento
+    </button>
+
+    <!-- RESULTADO -->
+
+    <div class="resultado" id="resultado">
+
+        <div class="cabecalho">
+
+            <h2 data-i18n="budget">
+                ORÇAMENTO
+            </h2>
+
+            <p>
+                <strong data-i18n="number">
+                    Nº:
+                </strong>
+                <span id="numero"></span>
+            </p>
+
+            <p>
+                <strong data-i18n="date">
+                    Data:
+                </strong>
+                <span id="data"></span>
+            </p>
+
+        </div>
+
+        <hr>
+
+        <h3 data-i18n="company">
+            Empresa
+        </h3>
+
+        <p id="empresaR"></p>
+        <p id="telefoneR"></p>
+        <p id="emailR"></p>
+
+        <br>
+
+        <h3 data-i18n="client_title">
+            Cliente
+        </h3>
+
+        <p id="clienteR"></p>
+
+        <br>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th data-i18n="description_col">
+                        Descrição
+                    </th>
+
+                    <th data-i18n="quantity_col">
+                        Qtd.
+                    </th>
+
+                    <th data-i18n="price_col">
+                        Preço
+                    </th>
+
+                    <th data-i18n="total_col">
+                        Total
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td id="descricaoR"></td>
+
+                    <td id="quantidadeR"></td>
+
+                    <td id="precoR"></td>
+
+                    <td id="totalProduto"></td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <div class="totais">
+
+            <p>
+
+                <span data-i18n="subtotal">
+                    Subtotal:
+                </span>
+
+                <span id="subtotal"></span>
+
+            </p>
+
+            <p>
+
+                <span data-i18n="vat_label">
+                    IVA:
+                </span>
+
+                <span id="valorIVA"></span>
+
+            </p>
+
+            <h2>
+
+                <span data-i18n="total">
+                    Total:
+                </span>
+
+                <span id="totalFinal"></span>
+
+            </h2>
+
+        </div>
+
+        <div class="obs">
+
+            <strong data-i18n="notes">
+                Observações
+            </strong>
+
+            <p data-i18n="validity">
+                Este orçamento é válido por 15 dias.
+            </p>
+
+            <p data-i18n="thanks">
+                Obrigado pela preferência.
+            </p>
+
+        </div>
+
+    </div>
+
+    <button onclick="window.print()" class="print" data-i18n="print">
+        🖨️ Imprimir / Guardar em PDF
+    </button>
+
+</div>
+
+<!-- LOADING -->
+
+<div id="loading">
+
+    <div class="spinner"></div>
+
+    <p data-i18n="loading">
+        Processando...
+    </p>
+
+</div>
+
+
+
+
+
+<script>
+    /* ==========================
+   LOADING + NAVEGAÇÃO
+========================== */
+
+function abrirPagina(pagina){
+
+    const loading = document.getElementById("loading");
+
+    if(loading){
+        loading.style.display="flex";
+    }
+
+    setTimeout(()=>{
+
+        window.location.href = pagina;
+
+    },1500);
+
+}
+
+
+/* BOTÃO VOLTAR */
+
+function goHome(){
+
+    abrirPagina("free.html");
+
+}
+
+
+/* BOTÃO FÍSICO DO TELEMÓVEL */
+
+history.pushState(null,null,location.href);
+
+
+window.addEventListener("popstate",function(){
+
+    abrirPagina("servicos.html");
+
+});
+
+
+/* ==========================
+   FORMATAR MOEDA
+========================== */
+
+function formatarKz(valor){
+
+    return valor.toLocaleString("pt-PT",{
+
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
+
+    })+" Kz";
+
+}
+
+
+
+/* ==========================
+   DATA
+========================== */
+
+function obterData(){
+
+    const hoje=new Date();
+
+    const dia=String(hoje.getDate()).padStart(2,"0");
+
+    const mes=String(hoje.getMonth()+1).padStart(2,"0");
+
+    const ano=hoje.getFullYear();
+
+
+    return `${dia}/${mes}/${ano}`;
+
+}
+
+
+
+/* ==========================
+   NÚMERO DO ORÇAMENTO
+========================== */
+
+let contadorOrcamentos=1;
+
+function gerarNumeroOrcamento(){
+
+    const hoje=new Date();
+
+    const ano=hoje.getFullYear();
+
+    const mes=String(hoje.getMonth()+1).padStart(2,"0");
+
+    const dia=String(hoje.getDate()).padStart(2,"0");
+
+    return `ORC-${ano}${mes}${dia}-${String(contadorOrcamentos).padStart(3,"0")}`;
+
+}
+
+
+
+
+/* ==========================
+   GERAR ORÇAMENTO
+========================== */
+
+
+function gerarOrcamento(){
+
+const lang=localStorage.getItem("lang") || "pt";
+
+const t=translations[lang] || translations.pt;
+
+const empresa=document.getElementById("empresa").value;
+
+const telefone=document.getElementById("telefone").value;
+
+const email=document.getElementById("email").value;
+
+const cliente=document.getElementById("cliente").value;
+
+const descricao=document.getElementById("descricao").value;
+
+const quantidade=parseFloat(
+document.getElementById("quantidade").value
+);
+
+const preco=parseFloat(
+document.getElementById("preco").value
+);
+
+const iva=document.getElementById("iva").value;
+
+if(!empresa || !cliente || !descricao || !quantidade || !preco){
+
+
+alert(t.fill);
+
+return;
+
+}
+
+const subtotal=quantidade*preco;
+
+let valorIVA=0;
+
+let textoIVA="";
+
+if(iva==="14"){
+
+valorIVA=subtotal*14/100;
+textoIVA=formatarKz(valorIVA)+" (14%)";
+}
+
+else if(iva==="isento"){
+
+
+textoIVA=t.vatFree;
+
+
+}
+
+
+else{
+
+
+textoIVA=formatarKz(0)+" (0%)";
+
+
+}
+
+const total=subtotal+valorIVA;
+
+/* preencher */
+document.getElementById("numero").innerHTML=
+gerarNumeroOrcamento();
+
+document.getElementById("data").innerHTML=
+obterData();
+
+document.getElementById("empresaR").innerHTML=
+empresa;
+
+document.getElementById("telefoneR").innerHTML=
+telefone;
+
+document.getElementById("emailR").innerHTML=
+email;
+
+document.getElementById("clienteR").innerHTML=
+cliente;
+
+document.getElementById("descricaoR").innerHTML=
+descricao;
+
+document.getElementById("quantidadeR").innerHTML=
+quantidade;
+
+
+document.getElementById("precoR").innerHTML=
+formatarKz(preco);
+
+document.getElementById("totalProduto").innerHTML=
+formatarKz(subtotal);
+
+document.getElementById("subtotal").innerHTML=
+formatarKz(subtotal);
+
+document.getElementById("valorIVA").innerHTML=
+textoIVA;
+
+document.getElementById("totalFinal").innerHTML=
+formatarKz(total);
+
+contadorOrcamentos++;
+
+
+}
+
+
+
+/* ==========================
+   IMPRESSÃO
+========================== */
+
+
+function imprimir(){
+
+window.print();
+
+}
+
+/* ==========================
+   REMOVER LOADING AO VOLTAR
+========================== */
+
+
+window.addEventListener("pageshow",function(){
+
+const loading=document.getElementById("loading");
+
+
+if(loading){
+
+loading.style.display="none";
+
+}
+
+});
+
+/* ==========================
+   TRADUÇÕES
+========================== */
+
+const translations = {
+
+pt:{
+
+title:"🧾 Gerador de Orçamentos",
+subtitle:"Crie orçamentos profissionais em poucos minutos para clientes e empresas.",
+
+company:"🏢 Dados da Empresa",
+client:"👤 Cliente",
+product:"📦 Produto / Serviço",
+vatTitle:"🧮 IVA",
+
+company_name:"Nome da empresa",
+phone:"Telefone",
+email:"E-mail (Opcional)",
+
+client_name:"Nome do cliente",
+
+description:"Descrição do produto ou serviço",
+quantity:"Quantidade",
+price:"Preço Unitário (Kz)",
+
+noVat:"Sem IVA (0%)",
+normalVat:"IVA Normal (14%)",
+vatFree:"Isento de IVA",
+
+generate:"Gerar Orçamento",
+
+budget:"ORÇAMENTO",
+number:"Nº:",
+date:"Data:",
+
+companyResult:"Empresa",
+clientResult:"Cliente",
+
+desc:"Descrição",
+qty:"Qtd.",
+price2:"Preço",
+total:"Total",
+
+subtotal:"Subtotal:",
+vat:"IVA:",
+finalTotal:"Total:",
+
+notes:"Observações",
+valid:"Este orçamento é válido por 15 dias.",
+thanks:"Obrigado pela preferência.",
+
+print:"🖨️ Imprimir / Guardar em PDF",
+
+loading:"Processando...",
+
+fill:"⚠️ Preenche todos os campos obrigatórios!"
+
+},
+
+en:{
+
+title:"🧾 Budget Generator",
+subtitle:"Create professional quotations in just a few minutes.",
+
+company:"🏢 Company Information",
+client:"👤 Customer",
+product:"📦 Product / Service",
+vatTitle:"🧮 VAT",
+
+company_name:"Company name",
+phone:"Phone",
+email:"Email (Optional)",
+
+client_name:"Customer name",
+
+description:"Product or service description",
+quantity:"Quantity",
+price:"Unit Price (Kz)",
+
+noVat:"No VAT (0%)",
+normalVat:"Standard VAT (14%)",
+vatFree:"VAT Exempt",
+
+generate:"Generate Budget",
+
+budget:"QUOTATION",
+number:"No:",
+date:"Date:",
+
+companyResult:"Company",
+clientResult:"Customer",
+
+desc:"Description",
+qty:"Qty",
+price2:"Price",
+total:"Total",
+
+subtotal:"Subtotal:",
+vat:"VAT:",
+finalTotal:"Total:",
+
+notes:"Notes",
+valid:"This quotation is valid for 15 days.",
+thanks:"Thank you for your preference.",
+
+print:"🖨️ Print / Save as PDF",
+
+loading:"Processing...",
+
+fill:"⚠️ Fill in all required fields!"
+
+},
+
+es:{
+
+title:"🧾 Generador de Presupuestos",
+subtitle:"Crea presupuestos profesionales en pocos minutos.",
+
+company:"🏢 Datos de la Empresa",
+client:"👤 Cliente",
+product:"📦 Producto / Servicio",
+vatTitle:"🧮 IVA",
+
+company_name:"Nombre de la empresa",
+phone:"Teléfono",
+email:"Correo electrónico (Opcional)",
+
+client_name:"Nombre del cliente",
+
+description:"Descripción del producto o servicio",
+quantity:"Cantidad",
+price:"Precio Unitario (Kz)",
+
+noVat:"Sin IVA (0%)",
+normalVat:"IVA Normal (14%)",
+vatFree:"Exento de IVA",
+
+generate:"Generar Presupuesto",
+
+budget:"PRESUPUESTO",
+number:"Nº:",
+date:"Fecha:",
+
+companyResult:"Empresa",
+clientResult:"Cliente",
+
+desc:"Descripción",
+qty:"Cant.",
+price2:"Precio",
+total:"Total",
+
+subtotal:"Subtotal:",
+vat:"IVA:",
+finalTotal:"Total:",
+
+notes:"Observaciones",
+valid:"Este presupuesto es válido por 15 días.",
+thanks:"Gracias por su preferencia.",
+
+print:"🖨️ Imprimir / Guardar PDF",
+
+loading:"Procesando...",
+
+fill:"⚠️ Complete todos los campos obligatorios."
+
+},
+
+fr:{
+
+title:"🧾 Générateur de Devis",
+subtitle:"Créez des devis professionnels en quelques minutes.",
+
+company:"🏢 Informations de l'entreprise",
+client:"👤 Client",
+product:"📦 Produit / Service",
+vatTitle:"🧮 TVA",
+
+company_name:"Nom de l'entreprise",
+phone:"Téléphone",
+email:"E-mail (Optionnel)",
+
+client_name:"Nom du client",
+
+description:"Description du produit ou service",
+quantity:"Quantité",
+price:"Prix Unitaire (Kz)",
+
+noVat:"Sans TVA (0%)",
+normalVat:"TVA Standard (14%)",
+vatFree:"Exonéré de TVA",
+
+generate:"Générer le devis",
+
+budget:"DEVIS",
+number:"N°:",
+date:"Date:",
+
+companyResult:"Entreprise",
+clientResult:"Client",
+
+desc:"Description",
+qty:"Qté",
+price2:"Prix",
+total:"Total",
+
+subtotal:"Sous-total :",
+vat:"TVA :",
+finalTotal:"Total :",
+
+notes:"Observations",
+valid:"Ce devis est valable 15 jours.",
+thanks:"Merci pour votre confiance.",
+
+print:"🖨️ Imprimer / Enregistrer en PDF",
+
+loading:"Traitement...",
+
+fill:"⚠️ Veuillez remplir tous les champs obligatoires."
+
+}
+
+};
+
+
+/* ==========================
+APLICAR IDIOMA
+========================== */
+
+function applyLang(lang){
+
+const t = translations[lang] || translations.pt;
+
+document.querySelectorAll("[data-i18n]").forEach(el=>{
+
+const key = el.dataset.i18n;
+
+if(t[key]){
+el.innerHTML=t[key];
+}
+
+});
+
+document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+
+const key = el.dataset.i18nPlaceholder;
+
+if(t[key]){
+el.placeholder=t[key];
+}
+
+});
+
+localStorage.setItem("lang",lang);
+
+}
+
+
+/* ==========================
+AUTO DETECÇÃO
+========================== */
+
+window.onload=function(){
+
+let lang=localStorage.getItem("lang");
+
+if(!lang){
+
+lang=(navigator.language||"pt")
+.substring(0,2);
+
+if(!translations[lang]){
+lang="pt";
+}
+
+}
+
+applyLang(lang);
+
+};
+</script>
+
+</body>
+</html>

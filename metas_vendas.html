@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title data-i18n="title">Metas de Vendas</title>
+
+<style>
+    
+/* BOTÃO VOLTAR */
+.back-btn{
+    
+    position:relative;
+    left:10px;
+    top:2px;
+
+    width:44px;
+    height:44px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.15);
+
+    color:#cfe6ff;
+    font-size:18px;
+
+    cursor:pointer;
+    transition:.3s ease;
+    z-index:1000;
+}
+
+.back-btn:hover{
+    background:rgba(54,211,153,.15);
+    border-color:#36d399;
+    color:#36d399;
+    transform:scale(1.05);
+}
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+
+    background:linear-gradient(135deg,#08121f,#0f2a44,#123b5a);
+
+    color:white;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+
+}
+
+
+.box{
+
+    width:100%;
+
+    max-width:520px;
+
+    background:rgba(0,0,0,.35);
+
+    padding:30px;
+
+    border-radius:18px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+
+h1{
+
+    text-align:center;
+    color:#ffd54f;
+    margin-bottom:10px;
+
+}
+.subtitle{
+
+    text-align:center;
+
+    color:#cfe6ff;
+
+    font-size:14px;
+
+    line-height:1.5;
+
+    margin-bottom:20px;
+
+}
+
+
+label{
+
+    display:block;
+
+    color:#cfe6ff;
+
+    font-size:13px;
+
+    margin-top:12px;
+
+    margin-bottom:5px;
+
+}
+
+
+input{
+
+    width:100%;
+
+    padding:13px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:10px;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+}
+
+
+small{
+
+    color:#cfe6ff;
+
+    font-size:12px;
+
+}
+
+
+button{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-top:15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#36d399;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+
+button:hover{
+
+    background:#22c55e;
+
+}
+
+
+/* Resultado */
+
+.result{
+
+    margin-top:20px;
+
+    padding:20px;
+
+    background:rgba(255,255,255,.06);
+
+    border-radius:12px;
+
+    line-height:1.9;
+
+}
+.highlight{
+
+    color:#36d399;
+
+    font-weight:bold;
+
+}
+
+
+.badge{
+
+    display:inline-block;
+
+    padding:7px 12px;
+
+    border-radius:8px;
+
+    margin-top:10px;
+
+    font-size:13px;
+
+}
+
+
+.low{
+
+    background:#22c55e;
+
+}
+
+
+.medium{
+
+    background:#f59e0b;
+
+}
+
+
+.high{
+
+    background:#ef4444;
+
+}
+
+
+
+/* loading */
+
+#loading{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.6);
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    z-index:9999;
+
+}
+
+
+.spinner{
+
+    width:55px;
+
+    height:55px;
+
+    border:5px solid rgba(255,255,255,.2);
+
+    border-top:5px solid #36d399;
+
+    border-radius:50%;
+
+    animation:girar 1s linear infinite;
+
+}
+
+
+@keyframes girar{
+
+from{
+
+transform:rotate(0deg);
+
+}
+
+to{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+</style>
+
+</head>
+    
+<body>
+
+<div class="box">
+<div class="back-btn" onclick="voltar()">⬅</div>
+<h1 data-i18n="title">
+    
+🎯 Metas de Vendas
+</h1>
+
+
+<p class="subtitle" data-i18n="subtitle">
+
+Transforme sua meta mensal em ações diárias claras para crescer seu negócio.
+
+</p>
+
+
+
+<label data-i18n="goal">
+
+💰 Meta mensal (Kz)
+
+</label>
+
+<input 
+type="number"
+id="meta"
+placeholder="Ex: 500000">
+
+
+<small data-i18n="goalInfo">
+
+Ex: quanto você deseja faturar no mês inteiro.
+
+</small>
+
+
+
+<label data-i18n="days">
+
+📅 Dias úteis
+
+</label>
+
+<input 
+type="number"
+id="dias"
+placeholder="Ex: 22">
+
+
+<small data-i18n="daysInfo">
+
+Ex: quantidade de dias que você vai trabalhar no mês.
+
+</small>
+
+
+
+<label data-i18n="ticket">
+
+🛒 Valor médio por venda
+
+</label>
+
+<input 
+type="number"
+id="ticket"
+placeholder="Ex: 5000">
+
+
+<small data-i18n="ticketInfo">
+
+Ex: quanto cada cliente normalmente gasta.
+
+</small>
+
+
+
+
+<button onclick="calcular()" data-i18n="calculate">
+
+Calcular
+
+</button>
+
+
+
+<div class="result" id="resultado">
+
+<span data-i18n="waiting">
+
+Resultado aparecerá aqui...
+
+</span>
+
+</div>
+
+</div>
+
+<!-- LOADING -->
+
+<div id="loading">
+
+<div class="spinner"></div>
+
+<p data-i18n="loading">
+
+Processando...
+
+</p>
+
+</div>
+
+
+<script>
+    
+/* =========================
+   SISTEMA DE IDIOMAS
+========================= */
+
+const translations = {
+
+pt:{
+
+title:"🎯 Metas de Vendas",
+
+subtitle:"Transforme sua meta mensal em ações diárias claras para crescer seu negócio.",
+
+goal:"💰 Meta mensal (Kz)",
+
+goalInfo:"Ex: quanto você deseja faturar no mês inteiro.",
+
+days:"📅 Dias úteis",
+
+daysInfo:"Ex: quantidade de dias que você vai trabalhar no mês.",
+
+ticket:"🛒 Valor médio por venda",
+
+ticketInfo:"Ex: quanto cada cliente normalmente gasta.",
+
+calculate:"Calcular",
+
+waiting:"Resultado aparecerá aqui...",
+
+loading:"Processando...",
+
+summary:"📌 Resumo da sua meta",
+
+month:"💰 Meta mensal:",
+
+sales:"🛒 Vendas necessárias no mês:",
+
+daily:"📅 Média de vendas por dia:",
+
+dailyMoney:"💵 Faturamento diário necessário:",
+
+easy:"🎯 Meta Leve",
+
+medium:"📈 Meta Média",
+
+hard:"🚀 Meta Agressiva",
+
+error:"⚠️ Preencha todos os campos corretamente.",
+dailyText:"Você precisa realizar {x} vendas por dia.",
+salesNumber:"{x} vendas"
+
+},
+
+
+en:{
+
+title:"🎯 Sales Goals",
+
+subtitle:"Transform your monthly goal into clear daily actions to grow your business.",
+
+goal:"💰 Monthly goal",
+
+goalInfo:"Example: how much you want to earn in the month.",
+
+days:"📅 Working days",
+
+daysInfo:"Example: number of days you will work.",
+
+ticket:"🛒 Average sale value",
+
+ticketInfo:"Example: how much each customer spends.",
+
+calculate:"Calculate",
+
+waiting:"Result will appear here...",
+
+loading:"Processing...",
+
+summary:"📌 Goal summary",
+
+month:"💰 Monthly goal:",
+
+sales:"🛒 Required monthly sales:",
+
+daily:"📅 Daily sales average:",
+
+dailyMoney:"💵 Required daily revenue:",
+
+easy:"🎯 Easy Goal",
+
+medium:"📈 Medium Goal",
+
+hard:"🚀 Aggressive Goal",
+
+error:"⚠️ Fill all fields correctly.",
+dailyText:"You need to make {x} sales per day.",
+salesNumber:"{x} sales"
+
+},
+
+
+es:{
+
+title:"🎯 Metas de Ventas",
+
+subtitle:"Convierte tu meta mensual en acciones diarias claras para crecer tu negocio.",
+
+goal:"💰 Meta mensual",
+
+goalInfo:"Ejemplo: cuánto quieres ganar en el mes.",
+
+days:"📅 Días laborales",
+
+daysInfo:"Ejemplo: cantidad de días que trabajarás.",
+
+ticket:"🛒 Valor medio por venta",
+
+ticketInfo:"Ejemplo: cuánto gasta cada cliente.",
+
+calculate:"Calcular",
+
+waiting:"El resultado aparecerá aquí...",
+
+loading:"Procesando...",
+
+summary:"📌 Resumen de la meta",
+
+month:"💰 Meta mensual:",
+
+sales:"🛒 Ventas necesarias:",
+
+daily:"📅 Ventas por día:",
+
+dailyMoney:"💵 Facturación diaria:",
+
+easy:"🎯 Meta Fácil",
+
+medium:"📈 Meta Media",
+
+hard:"🚀 Meta Agresiva",
+
+error:"⚠️ Complete todos los campos.",
+dailyText:"Necesitas realizar {x} ventas por día.",
+salesNumber:"{x} ventas"
+
+},
+
+
+fr:{
+
+title:"🎯 Objectifs de Vente",
+
+subtitle:"Transformez votre objectif mensuel en actions quotidiennes.",
+
+goal:"💰 Objectif mensuel",
+
+goalInfo:"Exemple: combien vous voulez gagner.",
+
+days:"📅 Jours travaillés",
+
+daysInfo:"Exemple: nombre de jours de travail.",
+
+ticket:"🛒 Valeur moyenne par vente",
+
+ticketInfo:"Exemple: dépense moyenne du client.",
+
+calculate:"Calculer",
+
+waiting:"Le résultat apparaîtra ici...",
+
+loading:"Chargement...",
+
+summary:"📌 Résumé de l'objectif",
+
+month:"💰 Objectif mensuel:",
+
+sales:"🛒 Ventes nécessaires:",
+
+daily:"📅 Ventes par jour:",
+
+dailyMoney:"💵 Chiffre d'affaires quotidien:",
+
+easy:"🎯 Objectif Facile",
+
+medium:"📈 Objectif Moyen",
+
+hard:"🚀 Objectif Agressif",
+
+error:"⚠️ Remplissez tous les champs.",
+dailyText:"Vous devez réaliser {x} ventes par jour.",
+salesNumber:"{x} ventes"
+}
+
+};
+
+
+const supported=["pt","en","es","fr"];
+
+
+
+function aplicarIdioma(lang){
+
+let t = translations[lang] || translations.pt;
+
+
+document.querySelectorAll("[data-i18n]").forEach(el=>{
+
+let key = el.dataset.i18n;
+
+if(t[key]){
+
+el.innerHTML=t[key];
+
+}
+
+});
+
+
+localStorage.setItem("lang",lang);
+
+}
+
+
+
+/* =========================
+   FORMATAR KWANZA
+========================= */
+
+function formatarKz(valor){
+
+return valor.toLocaleString("pt-PT",{
+
+minimumFractionDigits:2,
+
+maximumFractionDigits:2
+
+})+" Kz";
+
+}
+
+
+
+/* =========================
+   CÁLCULO
+========================= */
+
+
+function calcular(){
+
+let lang = localStorage.getItem("lang") || "pt";
+
+let t = translations[lang];
+
+
+let meta =
+parseFloat(document.getElementById("meta").value);
+
+
+let dias =
+parseFloat(document.getElementById("dias").value);
+
+
+let ticket =
+parseFloat(document.getElementById("ticket").value);
+
+
+
+if(
+
+isNaN(meta) ||
+
+isNaN(dias) ||
+
+isNaN(ticket) ||
+
+meta<=0 ||
+
+dias<=0 ||
+
+ticket<=0
+
+){
+
+document.getElementById("resultado").innerHTML=
+
+t.error;
+
+return;
+
+}
+
+
+
+
+// Quantidade de vendas
+
+let vendasMes = Math.ceil(meta / ticket);
+
+
+// vendas por dia
+
+let vendasDia = Math.ceil(vendasMes / dias);
+
+
+// faturamento diário
+
+let faturamentoDia = meta / dias;
+
+
+
+let classe="";
+
+let status="";
+
+
+
+if(vendasDia <=3){
+
+classe="low";
+
+status=t.easy;
+
+}
+
+else if(vendasDia <=10){
+
+classe="medium";
+
+status=t.medium;
+
+}
+
+else{
+
+classe="high";
+
+status=t.hard;
+
+}
+
+document.getElementById("resultado").innerHTML=`
+
+<h3>${t.summary}</h3>
+
+<br>
+
+
+${t.month}
+
+<br>
+
+<span class="highlight">
+
+${formatarKz(meta)}
+
+</span>
+
+
+<br><br>
+
+
+${t.sales}
+
+<br>
+
+<span class="highlight">
+${t.salesNumber.replace("{x}", vendasMes)}
+
+</span>
+
+
+<br><br>
+
+
+${t.daily}
+<br>
+
+<span class="highlight">
+
+${t.dailyText.replace("{x}", vendasDia)}
+
+</span>
+
+
+<br><br>
+
+
+${t.dailyMoney}
+
+<br>
+
+<span class="highlight">
+
+${formatarKz(faturamentoDia)}
+
+</span>
+
+
+<br><br>
+
+
+<span class="badge ${classe}">
+
+${status}
+
+</span>
+
+
+`;
+
+}
+
+
+
+/* =========================
+   VOLTAR COM LOADING
+========================= */
+
+
+function voltar(){
+
+document.getElementById("loading").style.display="flex";
+
+
+setTimeout(()=>{
+
+window.location.href="free.html";
+
+},1500);
+
+
+}
+/* =========================
+   BOTÃO FÍSICO ANDROID
+========================= */
+history.pushState(null,null,location.href);
+window.addEventListener("popstate",()=>{
+
+voltar();
+
+});
+
+/* =========================
+   INICIAR IDIOMA
+========================= */
+
+
+window.onload=function(){
+
+let saved = localStorage.getItem("lang");
+
+
+let browser =
+(navigator.language || "pt")
+.substring(0,2);
+
+
+
+let lang="pt";
+
+
+if(saved && supported.includes(saved)){
+
+lang=saved;
+
+}
+
+else if(supported.includes(browser)){
+
+lang=browser;
+}
+
+aplicarIdioma(lang);
+};
+
+</script>
+    </body>
+        </html>

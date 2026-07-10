@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversor de Moedas</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#08121f,#0f2a44,#123b5a);
+    color:white;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:25px;
+}
+
+.container{
+    width:100%;
+    max-width:520px;
+}
+
+h1{
+    text-align:center;
+    font-size:28px;
+    color:#ffd54f;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    font-size:13px;
+    color:#cfe6ff;
+    margin-bottom:20px;
+    line-height:1.4;
+}
+
+label{
+    display:block;
+    margin-top:12px;
+    margin-bottom:6px;
+    font-size:13px;
+    color:#cfe6ff;
+}
+
+input,
+select{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:rgba(255,255,255,.08);
+    color:white;
+    font-size:15px;
+    outline:none;
+}
+
+input::placeholder{
+    color:#d7e9ff;
+}
+
+option{
+    background:#0f2a44;
+    color:white;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    border:none;
+    border-radius:12px;
+    background:#36d399;
+    color:#08121f;
+    font-weight:bold;
+    font-size:15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#22c55e;
+    transform:translateY(-2px);
+}
+
+.swap{
+    width:55px;
+    height:55px;
+    display:block;
+    margin:15px auto;
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+    color:white;
+    border:1px solid rgba(255,255,255,.15);
+    font-size:20px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.swap:hover{
+    background:rgba(54,211,153,.2);
+    border-color:#36d399;
+    transform:rotate(180deg);
+}
+
+.result{
+    margin-top:20px;
+    padding:18px;
+    border-radius:14px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);
+    text-align:center;
+    line-height:1.8;
+    font-size:14px;
+}
+
+.result h2{
+    color:#36d399;
+    margin-bottom:8px;
+}
+
+.result hr{
+    margin:12px 0;
+    border:none;
+    border-top:1px solid rgba(255,255,255,.12);
+}
+
+.back-btn{
+    position:absolute;
+    left:15px;
+    top:20px;
+
+    width:42px;
+    height:42px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.15);
+
+    color:#cfe6ff;
+    font-size:18px;
+
+    cursor:pointer;
+
+    transition:.3s ease;
+}
+
+
+#loadings{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,.6);
+    backdrop-filter:blur(8px);
+
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    z-index:9999;
+}
+
+.spinner{
+    width:60px;
+    height:60px;
+    border:5px solid rgba(255,255,255,.2);
+    border-top:5px solid #36d399;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+#loadings p{
+    margin-top:15px;
+    color:#cfe6ff;
+}
+
+@keyframes spin{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+}
+.back-btn:hover{
+    background:rgba(54,211,153,.15);
+    border-color:#36d399;
+    color:#36d399;
+    transform:scale(1.05);
+}
+
+
+
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="back-btn" onclick="voltar()">
+    ⬅
+</div>
+    
+<h1 data-i18n="title">
+💱 Conversor de Moedas
+</h1>
+
+<p class="subtitle" data-i18n="subtitle">
+Converta valores entre as principais moedas de forma rápida e prática.
+</p>
+
+<input
+type="number"
+id="valor"
+data-i18n-placeholder="value">
+
+<label data-i18n="from">
+De
+</label>
+
+<select id="origem">
+<option value="AOA">🇦🇴 Kwanza (AOA)</option>
+<option value="USD">🇺🇸 Dólar (USD)</option>
+<option value="EUR">🇪🇺 Euro (EUR)</option>
+<option value="BRL">🇧🇷 Real (BRL)</option>
+<option value="GBP">🇬🇧 Libra (GBP)</option>
+</select>
+
+<button class="swap" onclick="trocarMoedas()">
+⇅
+</button>
+
+<label data-i18n="to">
+Para
+</label>
+
+<select id="destino">
+<option value="USD">🇺🇸 Dólar (USD)</option>
+<option value="AOA">🇦🇴 Kwanza (AOA)</option>
+<option value="EUR">🇪🇺 Euro (EUR)</option>
+<option value="BRL">🇧🇷 Real (BRL)</option>
+<option value="GBP">🇬🇧 Libra (GBP)</option>
+</select>
+
+<button
+onclick="converter()"
+data-i18n="convert">
+Converter
+</button>
+
+<div
+class="result"
+id="resultado"
+data-i18n="result">
+
+Resultado aparecerá aqui...
+</div>
+<div id="loadings">
+    <div class="spinner"></div>
+    <p data-i18n="loadings">Processando...</p>
+</div>
+</div>
+<script >
+    function voltar(){
+
+    const loader = document.getElementById("loadings");
+
+    if(loader){
+        loader.style.display = "flex";
+    }
+
+    setTimeout(() => {
+        window.location.href = "free.html";
+    }, 1200);
+}
+    const API_KEY = "ca3e8b84e6277eb2e6b811b7";
+
+/* ===================== TRADUÇÕES ===================== */
+
+const translations = {
+
+pt:{
+title:"💱 Conversor de Moedas",
+subtitle:"Converta valores entre as principais moedas de forma rápida e prática.",
+value:"Valor",
+from:"De",
+to:"Para",
+convert:"Converter",
+result:"Resultado aparecerá aqui...",
+invalid:"⚠️ Insira um valor válido.",
+loading:"⏳ A converter...",
+apiError:"❌ Erro ao obter taxas da API.",
+connection:"❌ Erro de conexão com a API.",
+rate:"✔ Taxa de câmbio",
+loadings:"Processando...",
+converted:"Valor convertido",
+currencies:{
+AOA:"🇦🇴 Kwanza (AOA)",
+USD:"🇺🇸 Dólar (USD)",
+EUR:"🇪🇺 Euro (EUR)",
+BRL:"🇧🇷 Real (BRL)",
+GBP:"🇬🇧 Libra (GBP)"
+}
+},
+
+en:{
+title:"💱 Currency Converter",
+subtitle:"Convert values between the main currencies quickly and easily.",
+value:"Amount",
+from:"From",
+to:"To",
+convert:"Convert",
+result:"Result will appear here...",
+invalid:"⚠️ Enter a valid amount.",
+loading:"⏳ Converting...",
+apiError:"❌ Error retrieving exchange rates.",
+connection:"❌ Connection error.",
+rate:"✔ Exchange rate",
+loadings:"Loading...",
+converted:"Converted amount",
+currencies:{
+AOA:"🇦🇴 Kwanza (AOA)",
+USD:"🇺🇸 Dollar (USD)",
+EUR:"🇪🇺 Euro (EUR)",
+BRL:"🇧🇷 Real (BRL)",
+GBP:"🇬🇧 Pound (GBP)"
+}
+},
+
+es:{
+title:"💱 Conversor de Monedas",
+subtitle:"Convierte valores entre las principales monedas rápidamente.",
+value:"Valor",
+from:"De",
+to:"A",
+convert:"Convertir",
+result:"El resultado aparecerá aquí...",
+invalid:"⚠️ Introduzca un valor válido.",
+loading:"⏳ Convirtiendo...",
+loadings:"Procesando...",
+apiError:"❌ Error al obtener las tasas.",
+connection:"❌ Error de conexión.",
+rate:"✔ Tipo de cambio",
+converted:"Valor convertido",
+currencies:{
+AOA:"🇦🇴 Kwanza (AOA)",
+USD:"🇺🇸 Dólar (USD)",
+EUR:"🇪🇺 Euro (EUR)",
+BRL:"🇧🇷 Real (BRL)",
+GBP:"🇬🇧 Libra (GBP)"
+}
+},
+
+fr:{
+title:"💱 Convertisseur de Devises",
+subtitle:"Convertissez rapidement les principales devises.",
+value:"Montant",
+from:"De",
+to:"Vers",
+convert:"Convertir",
+result:"Le résultat apparaîtra ici...",
+invalid:"⚠️ Entrez une valeur valide.",
+loading:"⏳ Conversion...",
+loadings:"Chargement...",
+apiError:"❌ Erreur lors de la récupération des taux.",
+connection:"❌ Erreur de connexion.",
+rate:"✔ Taux de change",
+converted:"Montant converti",
+currencies:{
+AOA:"🇦🇴 Kwanza (AOA)",
+USD:"🇺🇸 Dollar (USD)",
+EUR:"🇪🇺 Euro (EUR)",
+BRL:"🇧🇷 Réal (BRL)",
+GBP:"🇬🇧 Livre (GBP)"
+}
+}
+
+};
+
+/* ===================== IDIOMA ===================== */
+
+function getLang(){
+    return localStorage.getItem("lang") || "pt";
+}
+
+function applyLang(lang){
+
+    const t = translations[lang] || translations.pt;
+
+    document.querySelectorAll("[data-i18n]").forEach(el=>{
+        const key = el.dataset.i18n;
+        if(t[key]){
+            el.innerHTML = t[key];
+        }
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+        const key = el.dataset.i18nPlaceholder;
+        if(t[key]){
+            el.placeholder = t[key];
+        }
+    });
+
+    atualizarMoedas(lang);
+
+    localStorage.setItem("lang",lang);
+
+}
+
+/* ===================== MOEDAS ===================== */
+
+function atualizarMoedas(lang){
+
+    const moedas = translations[lang].currencies;
+
+    const origem = document.getElementById("origem");
+    const destino = document.getElementById("destino");
+
+    [...origem.options].forEach(op=>{
+        op.text = moedas[op.value];
+    });
+
+    [...destino.options].forEach(op=>{
+        op.text = moedas[op.value];
+    });
+
+}
+
+/* ===================== TROCAR MOEDAS ===================== */
+
+function trocarMoedas(){
+
+    const origem = document.getElementById("origem");
+    const destino = document.getElementById("destino");
+
+    const temp = origem.value;
+    origem.value = destino.value;
+    destino.value = temp;
+
+}
+async function converter(){
+
+    const lang = getLang();
+    const t = translations[lang];
+
+    const valor = parseFloat(document.getElementById("valor").value);
+    const de = document.getElementById("origem").value;
+    const para = document.getElementById("destino").value;
+    const resultado = document.getElementById("resultado");
+
+    if(isNaN(valor) || valor <= 0){
+        resultado.innerHTML = t.invalid;
+        return;
+    }
+
+    resultado.innerHTML = t.loading;
+
+    try{
+
+        const url = `https://v6.exchangerate-api.com/v6/${API_KEY}/latest/${de}`;
+
+        const resposta = await fetch(url);
+        const dados = await resposta.json();
+
+        if(dados.result !== "success"){
+            resultado.innerHTML = t.apiError;
+            return;
+        }
+
+        const taxa = dados.conversion_rates[para];
+        const convertido = valor * taxa;
+
+        resultado.innerHTML = `
+            <h2>${formatNumber(convertido)} ${para}</h2>
+
+            ${t.rate}:<br>
+
+            <strong>1 ${de}</strong> = <strong>${formatNumber(taxa)}</strong> ${para}
+        `;
+
+    } catch(error){
+        console.error(error);
+        resultado.innerHTML = t.connection;
+    }
+}
+
+/* ===================== FORMATAÇÃO INTELIGENTE ===================== */
+
+function formatNumber(value){
+
+    return Number(value).toLocaleString(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 4
+    });
+
+}
+
+/* ===================== INICIALIZAÇÃO ===================== */
+
+window.onload = function(){
+
+    const lang = getLang();
+
+    applyLang(lang);
+
+};
+
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title data-i18n="title">
+Gestão Explicada | Deeclay Tools
+</title>
+
+
+<style>
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+
+body{
+
+    background:linear-gradient(
+    135deg,
+    #08121f,
+    #0f2a44,
+    #123b5a
+    );
+
+    color:white;
+
+    min-height:100vh;
+
+    padding:20px;
+
+}
+
+
+/* CONTAINER */
+
+.container{
+
+    max-width:900px;
+
+    margin:auto;
+
+}
+
+
+
+/* CABEÇALHO */
+
+.header{
+
+    background:rgba(0,0,0,.35);
+
+    padding:25px;
+
+    border-radius:18px;
+
+    border:1px solid rgba(255,255,255,.1);
+
+}
+
+
+
+/* BOTÃO VOLTAR */
+
+.back-btn{
+
+    width:45px;
+
+    height:45px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    color:#cfe6ff;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+
+.back-btn:hover{
+
+    color:#36d399;
+
+    border-color:#36d399;
+
+    transform:scale(1.05);
+
+}
+
+
+
+
+h1{
+
+    text-align:center;
+
+    color:#ffd54f;
+
+    margin-top:15px;
+
+}
+
+
+
+.subtitle{
+
+    text-align:center;
+
+    color:#cfe6ff;
+
+    margin-top:10px;
+
+    line-height:1.5;
+
+}
+
+
+
+/* ÁREA DOS CARDS */
+
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(
+    auto-fit,
+    minmax(250px,1fr)
+    );
+
+    gap:20px;
+
+    margin-top:25px;
+
+}
+
+
+
+/* CARD */
+
+
+.card{
+
+    background:rgba(255,255,255,.06);
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    border:1px solid rgba(255,255,255,.1);
+
+    transition:.3s;
+
+    opacity:0;
+
+    transform:translateY(30px);
+
+}
+
+
+
+.card.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+
+
+.card:hover{
+
+    transform:translateY(-5px);
+
+    border-color:#36d399;
+
+}
+
+
+
+
+.card img{
+
+    width:100%;
+
+    height:160px;
+
+    object-fit:cover;
+
+}
+
+
+
+
+.card-content{
+
+    padding:18px;
+
+}
+
+
+
+.card h2{
+
+    color:#36d399;
+
+    font-size:20px;
+
+    margin-bottom:10px;
+
+}
+
+
+
+.card p{
+
+    color:#cfe6ff;
+
+    line-height:1.6;
+
+    font-size:14px;
+
+}
+
+
+
+.example{
+
+    margin-top:12px;
+
+    padding:12px;
+
+    background:rgba(54,211,153,.1);
+
+    border-left:4px solid #36d399;
+
+    border-radius:8px;
+
+    font-size:13px;
+
+}
+
+
+
+
+
+/* LOADING */
+
+
+#loading{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.7);
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    z-index:9999;
+
+}
+
+
+
+.spinner{
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    border:5px solid rgba(255,255,255,.2);
+
+    border-top:5px solid #36d399;
+
+    animation:girar 1s linear infinite;
+
+}
+
+
+
+@keyframes girar{
+
+from{
+
+transform:rotate(0deg);
+
+}
+
+to{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+
+
+
+@media(max-width:600px){
+
+    body{
+
+        padding:12px;
+
+    }
+
+
+    h1{
+
+        font-size:22px;
+
+    }
+
+
+    .cards{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<div class="header">
+
+
+<div class="back-btn" onclick="voltar()">
+
+⬅
+
+</div>
+
+
+
+<h1 data-i18n="title">
+
+📚 Gestão Explicada
+
+</h1>
+
+
+
+<p class="subtitle" data-i18n="subtitle">
+
+Aprenda gestão, negócios e finanças de forma simples.
+
+</p>
+
+
+</div>
+
+
+
+
+<div class="cards" id="cards">
+
+
+<div class="cards" id="cards">
+
+
+
+<!-- GESTÃO -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1556761175-b413da4baf72">
+
+<div class="card-content">
+
+<h2 data-i18n="gestaoTitle">
+📊 Gestão
+</h2>
+
+<p data-i18n="gestaoText">
+Gestão é organizar pessoas, dinheiro e recursos para alcançar objetivos.
+</p>
+
+
+<div class="example">
+
+<b data-i18n="example">
+Exemplo:
+</b>
+
+<span data-i18n="gestaoExample">
+Um dono de loja controla compras, vendas e despesas para ter lucro.
+</span>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+
+
+
+<!-- DESPESAS -->
+
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f">
+
+
+<div class="card-content">
+
+<h2 data-i18n="despesaTitle">
+🧾 Despesas
+</h2>
+
+
+<p data-i18n="despesaText">
+São valores gastos para manter um negócio funcionando.
+</p>
+
+
+<div class="example">
+
+<b data-i18n="example">
+Exemplo:
+</b>
+
+<span data-i18n="despesaExample">
+Pagamento de renda, energia, internet e salários.
+</span>
+
+
+</div>
+
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+<!-- COMPRA -->
+
+
+<div class="card">
+
+
+<img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d">
+
+
+<div class="card-content">
+
+
+<h2 data-i18n="compraTitle">
+🛒 Compra
+</h2>
+
+
+<p data-i18n="compraText">
+É quando uma pessoa ou empresa paga para adquirir produtos ou serviços.
+</p>
+
+
+<div class="example">
+
+<b data-i18n="example">
+Exemplo:
+</b>
+
+<span data-i18n="compraExample">
+Uma loja compra 50 produtos de um fornecedor.
+</span>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+<!-- VENDA -->
+
+
+<div class="card">
+
+
+<img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4">
+
+
+<div class="card-content">
+
+
+<h2 data-i18n="vendaTitle">
+💰 Venda
+</h2>
+
+
+<p data-i18n="vendaText">
+É quando um produto ou serviço é entregue em troca de dinheiro.
+</p>
+
+
+<div class="example">
+
+<b data-i18n="example">
+Exemplo:
+</b>
+
+<span data-i18n="vendaExample">
+Uma loja vende um produto por 5.000 Kz.
+</span>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- CUSTO -->
+
+
+<div class="card">
+
+
+<img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07">
+
+
+<div class="card-content">
+
+
+<h2 data-i18n="custoTitle">
+📦 Custo
+</h2>
+
+
+<p data-i18n="custoText">
+É o valor necessário para produzir ou comprar um produto.
+</p>
+
+
+<div class="example">
+
+<b data-i18n="example">
+Exemplo:
+</b>
+
+<span data-i18n="custoExample">
+Comprar uma mercadoria por 3.000 Kz.
+</span>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- LUCRO -->
+
+
+<div class="card">
+
+
+<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f">
+
+
+<div class="card-content">
+
+
+<h2 data-i18n="lucroTitle">
+📈 Lucro
+</h2>
+
+
+<p data-i18n="lucroText">
+É o dinheiro que sobra depois de pagar todos os custos e despesas.
+</p>
+
+
+<div class="example">
+
+<b data-i18n="example">
+Exemplo:
+</b>
+
+<span data-i18n="lucroExample">
+Compra por 3.000 Kz e vende por 5.000 Kz. Lucro: 2.000 Kz.
+</span>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<!-- MARGEM -->
+
+
+<div class="card">
+
+
+<img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c">
+
+
+<div class="card-content">
+
+
+<h2 data-i18n="margemTitle">
+📊 Margem
+</h2>
+
+
+<p data-i18n="margemText">
+Mostra quanto sobra de uma venda depois dos custos.
+</p>
+
+
+<div class="example">
+
+<b data-i18n="example">
+Exemplo:
+</b>
+
+<span data-i18n="margemExample">
+Venda 10.000 Kz, custo 6.000 Kz, margem 4.000 Kz.
+</span>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<!-- JURO SIMPLES -->
+
+
+<div class="card">
+
+
+<img src="https://images.unsplash.com/photo-1554224155-1696413565d3">
+
+
+<div class="card-content">
+
+
+<h2 data-i18n="juroSimplesTitle">
+💳 Juro Simples
+</h2>
+
+
+<p data-i18n="juroSimplesText">
+É um juro calculado sempre sobre o valor inicial.
+</p>
+
+
+<div class="example">
+
+<b data-i18n="example">
+Exemplo:
+</b>
+
+<span data-i18n="juroSimplesExample">
+Empresta 100.000 Kz com 10% ao ano.
+</span>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- JURO COMPOSTO -->
+
+
+<div class="card">
+
+
+<img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e">
+
+
+<div class="card-content">
+
+
+<h2 data-i18n="juroCompostoTitle">
+📈 Juro Composto
+</h2>
+
+
+<p data-i18n="juroCompostoText">
+É quando os juros geram novos juros sobre o valor acumulado.
+</p>
+
+
+<div class="example">
+
+<b data-i18n="example">
+Exemplo:
+</b>
+
+<span data-i18n="juroCompostoExample">
+Investimentos que crescem ao longo dos anos.
+</span>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+<!-- LOADING -->
+
+
+<div id="loading">
+
+
+<div class="spinner"></div>
+
+
+<p data-i18n="loading">
+
+Processando...
+
+</p>
+
+
+</div>
+
+
+<script>
+
+const translations = {
+
+
+pt:{
+
+
+title:"📚 Gestão Explicada | Deeclay Tools",
+
+subtitle:"Aprenda gestão, negócios e finanças de forma simples.",
+
+loading:"Processando...",
+
+
+example:"Exemplo:",
+
+
+// Gestão
+
+gestaoTitle:"📊 Gestão",
+
+gestaoText:"Gestão é organizar pessoas, dinheiro e recursos para alcançar objetivos.",
+
+gestaoExample:"Um dono de loja controla compras, vendas e despesas para ter lucro.",
+
+
+
+// Despesas
+
+despesaTitle:"🧾 Despesas",
+
+despesaText:"São valores gastos para manter um negócio funcionando.",
+
+despesaExample:"Pagamento de renda, energia, internet e salários.",
+
+
+
+// Compra
+
+compraTitle:"🛒 Compra",
+
+compraText:"É quando uma pessoa ou empresa paga para adquirir produtos ou serviços.",
+
+compraExample:"Uma loja compra 50 produtos de um fornecedor.",
+
+
+
+// Venda
+
+vendaTitle:"💰 Venda",
+
+vendaText:"É quando um produto ou serviço é entregue em troca de dinheiro.",
+
+vendaExample:"Uma loja vende um produto por 5.000 Kz.",
+
+
+
+// Custo
+
+custoTitle:"📦 Custo",
+
+custoText:"É o valor necessário para produzir ou comprar um produto.",
+
+custoExample:"Comprar uma mercadoria por 3.000 Kz.",
+
+
+
+// Lucro
+
+lucroTitle:"📈 Lucro",
+
+lucroText:"É o dinheiro que sobra depois de pagar todos os custos e despesas.",
+
+lucroExample:"Compra por 3.000 Kz e vende por 5.000 Kz. Lucro: 2.000 Kz.",
+
+
+
+// Margem
+
+margemTitle:"📊 Margem",
+
+margemText:"Mostra quanto sobra de uma venda depois dos custos.",
+
+margemExample:"Venda 10.000 Kz, custo 6.000 Kz, margem 4.000 Kz.",
+
+
+
+// Juro simples
+
+juroSimplesTitle:"💳 Juro Simples",
+
+juroSimplesText:"É um juro calculado sempre sobre o valor inicial.",
+
+juroSimplesExample:"Empréstimo de 100.000 Kz com 10% ao ano.",
+
+
+
+// Juro composto
+
+juroCompostoTitle:"📈 Juro Composto",
+
+juroCompostoText:"É quando os juros geram novos juros sobre o valor acumulado.",
+
+juroCompostoExample:"Investimentos que crescem ao longo dos anos."
+
+
+},
+
+
+
+
+en:{
+
+
+title:"📚 Simple Management | Deeclay Tools",
+
+subtitle:"Learn management, business and finance in a simple way.",
+
+loading:"Processing...",
+
+
+example:"Example:",
+
+
+// Management
+
+gestaoTitle:"📊 Management",
+
+gestaoText:"Management is organizing people, money and resources to achieve goals.",
+
+gestaoExample:"A store owner controls purchases, sales and expenses to make profit.",
+
+
+
+despesaTitle:"🧾 Expenses",
+
+despesaText:"Money spent to keep a business running.",
+
+despesaExample:"Rent, electricity, internet and salaries.",
+
+
+
+compraTitle:"🛒 Purchase",
+
+compraText:"When a person or company pays to acquire products or services.",
+
+compraExample:"A store buys 50 products from a supplier.",
+
+
+
+vendaTitle:"💰 Sale",
+
+vendaText:"When a product or service is exchanged for money.",
+
+vendaExample:"A store sells a product for 5,000 Kz.",
+
+
+
+custoTitle:"📦 Cost",
+
+custoText:"The amount needed to produce or buy a product.",
+
+custoExample:"Buying merchandise for 3,000 Kz.",
+
+
+
+lucroTitle:"📈 Profit",
+
+lucroText:"Money left after paying all costs and expenses.",
+
+lucroExample:"Buy for 3,000 Kz and sell for 5,000 Kz. Profit: 2,000 Kz.",
+
+
+
+margemTitle:"📊 Margin",
+
+margemText:"Shows what remains from a sale after costs.",
+
+margemExample:"Sale 10,000 Kz, cost 6,000 Kz, margin 4,000 Kz.",
+
+
+
+juroSimplesTitle:"💳 Simple Interest",
+
+juroSimplesText:"Interest calculated only on the initial amount.",
+
+juroSimplesExample:"Loan of 100,000 Kz with 10% per year.",
+
+
+
+juroCompostoTitle:"📈 Compound Interest",
+
+juroCompostoText:"Interest that generates new interest over accumulated value.",
+
+juroCompostoExample:"Investments that grow over the years."
+
+
+},
+
+
+
+
+es:{
+
+
+title:"📚 Gestión Simple | Deeclay Tools",
+
+subtitle:"Aprende gestión, negocios y finanzas de forma sencilla.",
+
+loading:"Procesando...",
+
+
+example:"Ejemplo:",
+
+
+gestaoTitle:"📊 Gestión",
+
+gestaoText:"La gestión organiza personas, dinero y recursos para lograr objetivos.",
+
+gestaoExample:"Un dueño de tienda controla compras, ventas y gastos para obtener ganancias.",
+
+
+despesaTitle:"🧾 Gastos",
+
+despesaText:"Son valores utilizados para mantener un negocio funcionando.",
+
+despesaExample:"Alquiler, energía, internet y salarios.",
+
+
+compraTitle:"🛒 Compra",
+
+compraText:"Cuando una persona o empresa paga para adquirir productos o servicios.",
+
+compraExample:"Una tienda compra 50 productos a un proveedor.",
+
+
+vendaTitle:"💰 Venta",
+
+vendaText:"Entrega de un producto o servicio a cambio de dinero.",
+
+vendaExample:"Una tienda vende un producto por 5.000 Kz.",
+
+
+custoTitle:"📦 Costo",
+
+custoText:"Valor necesario para producir o comprar un producto.",
+
+custoExample:"Comprar mercancía por 3.000 Kz.",
+
+
+lucroTitle:"📈 Ganancia",
+
+lucroText:"Dinero que queda después de pagar costos y gastos.",
+
+lucroExample:"Compra 3.000 Kz y vende 5.000 Kz.",
+
+
+margemTitle:"📊 Margen",
+
+margemText:"Muestra cuánto queda después de los costos.",
+
+margemExample:"Venta 10.000 Kz, costo 6.000 Kz.",
+
+
+juroSimplesTitle:"💳 Interés Simple",
+
+juroSimplesText:"Interés calculado sobre el valor inicial.",
+
+juroSimplesExample:"Préstamo de 100.000 Kz con 10% anual.",
+
+
+juroCompostoTitle:"📈 Interés Compuesto",
+
+juroCompostoText:"Los intereses generan nuevos intereses.",
+
+juroCompostoExample:"Inversiones que crecen con el tiempo."
+
+
+},
+
+
+
+
+fr:{
+
+
+title:"📚 Gestion Simple | Deeclay Tools",
+
+subtitle:"Apprenez la gestion, les affaires et la finance simplement.",
+
+loading:"Chargement...",
+
+
+example:"Exemple:",
+
+
+gestaoTitle:"📊 Gestion",
+
+gestaoText:"La gestion organise les personnes, l'argent et les ressources.",
+
+gestaoExample:"Un commerçant contrôle achats, ventes et dépenses.",
+
+
+despesaTitle:"🧾 Dépenses",
+
+despesaText:"Argent dépensé pour maintenir une activité.",
+
+despesaExample:"Loyer, électricité, internet et salaires.",
+
+
+compraTitle:"🛒 Achat",
+
+compraText:"Action d'acquérir un produit ou service avec de l'argent.",
+
+compraExample:"Un magasin achète 50 produits.",
+
+
+vendaTitle:"💰 Vente",
+
+vendaText:"Échange d'un produit ou service contre de l'argent.",
+
+vendaExample:"Un produit vendu à 5.000 Kz.",
+
+
+custoTitle:"📦 Coût",
+
+custoText:"Montant nécessaire pour produire ou acheter.",
+
+custoExample:"Acheter un produit à 3.000 Kz.",
+
+
+lucroTitle:"📈 Profit",
+
+lucroText:"Argent restant après paiement des coûts.",
+
+lucroExample:"Acheter 3.000 Kz et vendre 5.000 Kz.",
+
+
+margemTitle:"📊 Marge",
+
+margemText:"Ce qui reste après les coûts.",
+
+margemExample:"Vente 10.000 Kz, coût 6.000 Kz.",
+
+
+juroSimplesTitle:"💳 Intérêt Simple",
+
+juroSimplesText:"Calculé uniquement sur le montant initial.",
+
+juroSimplesExample:"Prêt de 100.000 Kz avec 10% annuel.",
+
+
+juroCompostoTitle:"📈 Intérêt Composé",
+
+juroCompostoText:"Les intérêts produisent de nouveaux intérêts.",
+
+juroCompostoExample:"Investissements qui augmentent avec le temps."
+
+
+}
+
+
+};
+
+
+const supported = ["pt","en","es","fr"];
+
+
+
+function aplicarIdioma(lang){
+
+
+let t = translations[lang] || translations.pt;
+
+
+document.querySelectorAll("[data-i18n]").forEach(el=>{
+
+
+let key = el.dataset.i18n;
+
+
+if(t[key]){
+
+el.innerHTML = t[key];
+
+}
+
+
+});
+
+
+localStorage.setItem("lang",lang);
+
+
+}
+
+/* =========================
+   ANIMAÇÃO DOS CARDS
+========================= */
+
+function animarCards(){
+
+const cards = document.querySelectorAll(".card");
+
+
+cards.forEach((card,index)=>{
+
+
+setTimeout(()=>{
+
+card.classList.add("show");
+
+
+}, index * 120);
+
+
+});
+
+
+}
+
+
+
+/* =========================
+   VOLTAR COM LOADING
+========================= */
+
+
+function voltar(){
+
+
+document.getElementById("loading").style.display="flex";
+
+
+setTimeout(()=>{
+
+
+window.location.href="free.html";
+
+
+},1500);
+
+
+}
+
+
+
+
+/* =========================
+   BOTÃO FÍSICO ANDROID
+========================= */
+
+
+history.pushState(null,null,location.href);
+
+
+window.addEventListener("popstate",()=>{
+
+
+voltar();
+
+
+});
+
+
+
+
+
+/* =========================
+   INICIAR IDIOMA
+========================= */
+
+
+window.onload=function(){
+
+
+
+let saved = localStorage.getItem("lang");
+
+
+
+let browser = 
+(navigator.language || "pt")
+.substring(0,2);
+
+
+
+let lang="pt";
+
+
+
+if(saved && supported.includes(saved)){
+
+
+lang=saved;
+
+
+}
+
+else if(supported.includes(browser)){
+
+
+lang=browser;
+
+
+}
+
+
+
+aplicarIdioma(lang);
+
+
+
+animarCards();
+
+
+};
+</script>
+
+
+</body>
+
+</html>
+    

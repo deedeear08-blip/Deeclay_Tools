@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Empréstimos</title>
+
+<style>
+    
+/* botão voltar */
+.back-btn{
+    position:relative;
+    left:15px;
+    top:10px;
+
+    width:44px;
+    height:44px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.15);
+
+    color:#cfe6ff;
+    font-size:18px;
+
+    cursor:pointer;
+    transition:.3s ease;
+    z-index:1000;
+}
+
+.back-btn:hover{
+    background:rgba(54,211,153,.15);
+    border-color:#36d399;
+    color:#36d399;
+    transform:scale(1.05);
+}
+
+/* loading */
+#loading{
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,.6);
+    backdrop-filter:blur(8px);
+
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    z-index:9999;
+    padding:20px;
+    text-align:center;
+}
+
+.spinner{
+    width:60px;
+    height:60px;
+    border:5px solid rgba(255,255,255,.2);
+    border-top:5px solid #36d399;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+#loading p{
+    margin-top:15px;
+    color:#cfe6ff;
+    font-size:14px;
+}
+
+/* animação */
+@keyframes spin{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+}
+    
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#08121f,#0f2a44,#123b5a);
+    color:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-start; /* FIX aqui */
+
+    min-height:100vh;
+    padding:15px;
+}
+
+/* Container */
+.box{
+    width:100%;
+    max-width:480px;
+    background:rgba(0,0,0,.35);
+    padding:clamp(18px,4vw,30px);
+    border-radius:18px;
+    border:1px solid rgba(255,255,255,.08);
+}
+
+/* Título */
+h1{
+    top:20px;
+    position:relative;
+    text-align:center;
+    color:#ffd54f;
+    font-size:clamp(20px,5vw,28px);
+    margin-bottom:8px;
+}
+
+/* Subtítulo */
+.subtitle{
+    top:10px;
+    position:relative;
+    text-align:center;
+    font-size:clamp(12px,3.2vw,13px);
+    color:#cfe6ff;
+    margin-bottom:18px;
+    line-height:1.4;
+}
+
+/* Inputs */
+input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:10px;
+    border:none;
+    outline:none;
+    font-size:15px;
+}
+
+/* Botão */
+button{
+    width:100%;
+    padding:14px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:#36d399;
+    font-weight:bold;
+    font-size:15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#22c55e;
+}
+
+/* Resultado */
+.result{
+    margin-top:18px;
+    padding:15px;
+    background:rgba(255,255,255,.06);
+    border-radius:12px;
+    line-height:1.8;
+    font-size:14px;
+}
+
+/* Badge */
+.badge{
+    display:inline-block;
+    padding:5px 10px;
+    border-radius:8px;
+    font-size:12px;
+    margin-top:10px;
+}
+
+.low{
+    background:#22c55e;
+}
+
+.medium{
+    background:#f59e0b;
+}
+
+.high{
+    background:#ef4444;
+}
+
+/* Destaque */
+.highlight{
+    color:#36d399;
+    font-weight:bold;
+}
+
+/* Voltar */
+.back{
+    display:block;
+    text-align:center;
+    margin-top:15px;
+    color:#cfe6ff;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.back:hover{
+    color:#36d399;
+}
+
+/* ===== Responsividade ===== */
+
+@media (max-width:768px){
+    .box{
+        max-width:90%;
+    }
+}
+
+@media (max-width:480px){
+    body{
+        align-items:flex-start;
+    }
+
+    .box{
+        margin-top:20px;
+        border-radius:14px;
+    }
+
+    input,
+    button{
+        font-size:14px;
+    }
+
+    .result{
+        font-size:13px;
+    }
+}
+
+@media (max-width:320px){
+    .box{
+        padding:15px;
+    }
+
+    h1{
+        font-size:20px;
+    }
+
+    input,
+    button{
+        padding:11px;
+        font-size:13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<div class="back-btn" onclick = "goback()" data-i18n="back">⬅</div>
+<h1 data-i18n="title">
+💳 Simulador de Empréstimos
+</h1>
+
+<p class="subtitle" data-i18n="subtitle">
+Simule o custo real do seu empréstimo antes de tomar qualquer decisão financeira.
+</p>
+
+<input
+type="number"
+id="valor"
+data-i18n-placeholder="loan_value">
+
+<input
+type="number"
+id="juros"
+data-i18n-placeholder="interest">
+
+<input
+type="number"
+id="meses"
+data-i18n-placeholder="months">
+
+<button
+onclick="calcular()"
+data-i18n="simulate">
+Simular
+</button>
+
+<div
+class="result"
+id="resultado"
+data-i18n="result">
+
+Resultado aparecerá aqui...
+
+</div>
+
+</div>
+
+<div id="loading">
+    <div class="spinner"></div>
+    <p data-i18n="loading">Processando...</p>
+</div>
+
+<script>
+    function goback(){
+
+    document.getElementById("loading").style.display = "flex";
+
+    setTimeout(function(){
+        window.location.href = "free.html";
+    }, 1500);
+}
+    
+
+/* ================= TRADUÇÕES ================= */
+
+const translations = {
+
+pt:{
+title:"💳 Simulador de Empréstimos",
+subtitle:"Simule o custo real do seu empréstimo antes de tomar qualquer decisão financeira.",
+loan_value:"Valor do empréstimo (Kz)",
+interest:"Juros mensal (%)",
+months:"Prazo (meses)",
+simulate:"Simular",
+result:"Resultado aparecerá aqui...",
+
+invalid:"⚠️ Informe valores válidos.",
+monthly:"✔ Prestação mensal:",
+interest_total:"✔ Juros totais:",
+total:"✔ Total a pagar:",
+cost:"✔ Custo do crédito:",
+
+cheap:"💚 Empréstimo Barato",
+medium:"🟡 Empréstimo Médio",
+expensive:"🔴 Empréstimo Caro"
+},
+
+en:{
+title:"💳 Loan Simulator",
+subtitle:"Simulate the real cost of your loan before making any financial decision.",
+loan_value:"Loan amount (Kz)",
+interest:"Monthly interest (%)",
+months:"Term (months)",
+simulate:"Simulate",
+result:"Result will appear here...",
+
+
+invalid:"⚠️ Enter valid values.",
+monthly:"✔ Monthly payment:",
+interest_total:"✔ Total interest:",
+total:"✔ Total payment:",
+cost:"✔ Credit cost:",
+
+cheap:"💚 Cheap Loan",
+medium:"🟡 Medium Loan",
+expensive:"🔴 Expensive Loan"
+},
+
+es:{
+title:"💳 Simulador de Préstamos",
+subtitle:"Simula el costo real de tu préstamo antes de tomar decisiones financieras.",
+loan_value:"Monto del préstamo (Kz)",
+interest:"Interés mensual (%)",
+months:"Plazo (meses)",
+simulate:"Simular",
+result:"Resultado aquí...",
+
+invalid:"⚠️ Introduzca valores válidos.",
+monthly:"✔ Cuota mensual:",
+interest_total:"✔ Interés total:",
+total:"✔ Total a pagar:",
+cost:"✔ Costo del crédito:",
+
+cheap:"💚 Préstamo Barato",
+medium:"🟡 Préstamo Medio",
+expensive:"🔴 Préstamo Caro"
+},
+
+fr:{
+title:"💳 Simulateur de Prêt",
+subtitle:"Simulez le coût réel de votre prêt avant toute décision financière.",
+loan_value:"Montant du prêt (Kz)",
+interest:"Intérêt mensuel (%)",
+months:"Durée (mois)",
+simulate:"Simuler",
+result:"Résultat ici...",
+
+
+invalid:"⚠️ Entrez des valeurs valides.",
+monthly:"✔ Paiement mensuel:",
+interest_total:"✔ Intérêt total:",
+total:"✔ Total à payer:",
+cost:"✔ Coût du crédit:",
+
+cheap:"💚 Prêt Bon Marché",
+medium:"🟡 Prêt Moyen",
+expensive:"🔴 Prêt Cher"
+}
+
+};
+
+
+/* ================= IDIOMA ================= */
+
+function getLang(){
+    return localStorage.getItem("lang") || "pt";
+}
+
+function applyLang(lang){
+
+    const t = translations[lang] || translations.pt;
+
+    document.querySelectorAll("[data-i18n]").forEach(el=>{
+        const key = el.dataset.i18n;
+        if(t[key]) el.innerHTML = t[key];
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+        const key = el.dataset.i18nPlaceholder;
+        if(t[key]) el.placeholder = t[key];
+    });
+
+    localStorage.setItem("lang", lang);
+}
+
+
+/* ================= FORMATAÇÃO ================= */
+
+function formatarKz(valor){
+    return new Intl.NumberFormat("pt-PT", {
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
+    }).format(valor) + " Kz";
+}
+
+/* ================= CALCULAR ================= */
+
+function calcular(){
+
+    const lang = getLang();
+    const t = translations[lang] || translations.pt;
+
+    const valor = parseFloat(document.getElementById("valor").value);
+    const juros = parseFloat(document.getElementById("juros").value);
+    const meses = parseFloat(document.getElementById("meses").value);
+
+    const resultado = document.getElementById("resultado");
+
+    /* validação */
+    if(
+        isNaN(valor) || valor <= 0 ||
+        isNaN(juros) || juros <= 0 ||
+        isNaN(meses) || meses <= 0
+    ){
+        resultado.innerHTML = t.invalid;
+        return;
+    }
+
+    /* cálculo do empréstimo */
+    const jurosTotal = valor * (juros / 100) * meses;
+    const total = valor + jurosTotal;
+    const prestacao = total / meses;
+    const custoPercent = (jurosTotal / valor) * 100;
+
+    /* status */
+    let status = "";
+    let classe = "";
+
+    if(custoPercent <= 20){
+        status = t.cheap;
+        classe = "low";
+    }
+    else if(custoPercent <= 60){
+        status = t.medium;
+        classe = "medium";
+    }
+    else{
+        status = t.expensive;
+        classe = "high";
+    }
+
+    /* resultado final */
+    resultado.innerHTML = `
+        ${t.monthly} <span class="highlight">${formatarKz(prestacao)}</span><br>
+        ${t.interest_total} <span class="highlight">${formatarKz(jurosTotal)}</span><br>
+        ${t.total} <span class="highlight">${formatarKz(total)}</span><br>
+        ${t.cost} <span class="highlight">${custoPercent.toFixed(2)}%</span><br><br>
+
+        <span class="badge ${classe}">${status}</span>
+    `;
+}
+
+
+/* ================= INICIALIZAÇÃO ================= */
+
+window.onload = function(){
+
+    let lang = localStorage.getItem("lang");
+
+    if(!lang){
+        lang = (navigator.language || "pt").slice(0,2);
+        if(!translations[lang]) lang = "pt";
+    }
+
+    applyLang(lang);
+};
+   </script>
+       </body>
+           </html>

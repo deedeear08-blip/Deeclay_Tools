@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title data-i18n="title">
+📚 Aprenda Gestão | Deeclay Tools
+</title>
+<style>
+    /* =========================
+RESET
+========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#08121f,#0f2a44,#123b5a);
+
+color:#fff;
+
+min-height:100vh;
+
+padding:20px;
+
+}
+
+/* =========================
+CONTAINER
+========================= */
+
+.container{
+
+max-width:1100px;
+
+margin:auto;
+
+}
+
+/* =========================
+BOTÃO VOLTAR
+========================= */
+
+.back-btn{
+
+width:48px;
+
+height:48px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+background:rgba(255,255,255,.08);
+
+border:1px solid rgba(255,255,255,.15);
+
+border-radius:12px;
+
+font-size:22px;
+
+cursor:pointer;
+
+transition:.3s;
+
+margin-bottom:20px;
+
+}
+
+.back-btn:hover{
+
+background:#36d399;
+
+color:#08121f;
+
+transform:scale(1.08);
+
+}
+
+/* =========================
+TÍTULO
+========================= */
+
+h1{
+
+text-align:center;
+
+color:#ffd54f;
+
+margin-bottom:10px;
+
+font-size:34px;
+
+}
+
+.subtitle{
+
+text-align:center;
+
+color:#cfe6ff;
+
+margin-bottom:35px;
+
+font-size:16px;
+
+line-height:1.6;
+
+}
+
+/* =========================
+GRID
+========================= */
+
+.container{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+gap:25px;
+
+}
+
+/* =========================
+CARD
+========================= */
+
+.card{
+
+background:rgba(255,255,255,.06);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:18px;
+
+overflow:hidden;
+
+transition:.35s;
+
+backdrop-filter:blur(8px);
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 15px 35px rgba(0,0,0,.35);
+
+}
+
+/* =========================
+IMAGENS
+========================= */
+
+.card img{
+
+width:100%;
+
+height:220px;
+
+object-fit:cover;
+
+transition:.5s;
+
+}
+
+.card:hover img{
+
+transform:scale(1.08);
+
+}
+
+/* =========================
+TEXTOS
+========================= */
+
+.card h2{
+
+padding:18px 18px 8px;
+
+color:#36d399;
+
+font-size:23px;
+
+}
+
+.card p{
+
+padding:0 18px 18px;
+
+line-height:1.7;
+
+color:#d9e7ff;
+
+font-size:15px;
+
+}
+
+/* =========================
+EXEMPLO
+========================= */
+
+.example{
+
+margin:0 18px 18px;
+
+padding:15px;
+
+border-left:5px solid #36d399;
+
+background:rgba(54,211,153,.08);
+
+border-radius:10px;
+
+line-height:1.7;
+
+font-size:14px;
+
+}
+
+/* =========================
+FÓRMULA
+========================= */
+
+.formula{
+
+margin:18px;
+
+padding:18px;
+
+background:#36d399;
+
+color:#08121f;
+
+font-weight:bold;
+
+border-radius:12px;
+
+text-align:center;
+
+font-size:18px;
+
+}
+
+/* =========================
+LOADING
+========================= */
+
+#loading{
+
+position:fixed;
+
+inset:0;
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+background:rgba(0,0,0,.65);
+
+z-index:9999;
+
+}
+
+.spinner{
+
+width:60px;
+
+height:60px;
+
+border-radius:50%;
+
+border:6px solid rgba(255,255,255,.2);
+
+border-top:6px solid #36d399;
+
+animation:girar 1s linear infinite;
+
+margin-bottom:18px;
+
+}
+
+@keyframes girar{
+
+from{
+
+transform:rotate(0deg);
+
+}
+
+to{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+/* =========================
+RESPONSIVO
+========================= */
+
+@media(max-width:768px){
+
+h1{
+
+font-size:28px;
+
+}
+
+.subtitle{
+
+font-size:15px;
+
+}
+
+.card img{
+
+height:190px;
+
+}
+
+.card h2{
+
+font-size:21px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+body{
+
+padding:15px;
+
+}
+
+.container{
+
+grid-template-columns:1fr;
+
+gap:18px;
+
+}
+
+.card img{
+
+height:170px;
+
+}
+
+h1{
+
+font-size:24px;
+
+}
+
+.subtitle{
+
+font-size:14px;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Loading -->
+
+<div id="loading">
+
+<div class="spinner"></div>
+
+<p data-i18n="loading">
+Carregando...
+</p>
+
+</div>
+
+<div class="container">
+
+<!-- Botão voltar -->
+
+<div class="back-btn" onclick="voltar()">
+⬅
+</div>
+
+<!-- Título -->
+
+<h1 data-i18n="title">
+
+📚 Aprenda Gestão
+
+</h1>
+
+<p class="subtitle" data-i18n="subtitle">
+
+Aprenda Gestão de forma simples com exemplos do dia a dia.
+
+</p>
+
+<!-- CARD 1 -->
+
+<div class="card">
+
+<img
+src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800"
+alt="Gestão">
+
+<h2 data-i18n="card1Title">
+O que é Gestão?
+</h2>
+
+<p data-i18n="card1Text">
+
+Gestão é organizar pessoas, dinheiro, tempo e recursos para atingir um objetivo.
+
+</p>
+
+<div class="example">
+
+<strong data-i18n="example">
+Exemplo:
+</strong>
+
+<span data-i18n="card1Example">
+
+Uma zungueira organiza o dinheiro das vendas para saber quanto ganhou.
+
+</span>
+
+</div>
+
+</div>
+
+<!-- CARD 2 -->
+
+<div class="card">
+
+<img
+src="https://images.unsplash.com/photo-1579621970795-87facc2f976d?w=800"
+alt="Receita">
+
+<h2 data-i18n="card2Title">
+Receita
+</h2>
+
+<p data-i18n="card2Text">
+
+É todo o dinheiro que entra no negócio.
+
+</p>
+
+<div class="example">
+
+<strong data-i18n="example">
+Exemplo:
+</strong>
+
+<span data-i18n="card2Example">
+
+Você vende um produto por 5.000 Kz.
+
+Sua receita foi 5.000 Kz.
+
+</span>
+
+</div>
+
+</div>
+
+<!-- CARD 3 -->
+
+<div class="card">
+
+<img
+src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=800"
+alt="Despesa">
+
+<h2 data-i18n="card3Title">
+
+Despesa
+
+</h2>
+
+<p data-i18n="card3Text">
+
+É todo dinheiro que sai da empresa.
+
+</p>
+
+<div class="example">
+
+<strong data-i18n="example">
+Exemplo:
+</strong>
+
+<span data-i18n="card3Example">
+
+Pagamento da energia, internet ou renda.
+
+</span>
+</div>
+</div>
+
+<!-- CARD 4 -->
+
+<div class="card">
+
+<img
+src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?w=800"
+alt="Lucro">
+
+<h2 data-i18n="card4Title">
+
+Lucro
+
+</h2>
+
+<p data-i18n="card4Text">
+
+É o dinheiro que sobra depois de pagar todas as despesas.
+
+</p>
+
+<div class="formula">
+
+<strong>
+
+Lucro = Receita − Despesas
+
+</strong>
+
+</div>
+
+</div>
+
+<!-- CARD 5 -->
+
+<div class="card">
+
+<img
+src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800"
+alt="Prejuízo">
+
+<h2 data-i18n="card5Title">
+
+Prejuízo
+
+</h2>
+
+<p data-i18n="card5Text">
+
+Acontece quando as despesas são maiores que a receita.
+
+</p>
+
+</div>
+
+<!-- CARD 6 -->
+
+<div class="card">
+
+<img
+src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800"
+alt="Metas">
+
+<h2 data-i18n="card6Title">
+
+Meta de vendas
+
+</h2>
+
+<p data-i18n="card6Text">
+
+É quanto deseja vender durante um determinado período.
+
+</p>
+
+</div>
+
+<!-- CARD 7 -->
+
+<div class="card">
+
+<img
+src="https://images.unsplash.com/photo-1454165205744-3b78555e5572?w=800"
+alt="Ponto de equilíbrio">
+
+<h2 data-i18n="card7Title">
+
+Ponto de Equilíbrio
+
+</h2>
+
+<p data-i18n="card7Text">
+
+É quando a empresa paga todos os custos.
+
+Não há lucro nem prejuízo.
+
+</p>
+
+</div>
+
+<!-- CARD 8 -->
+
+<div class="card">
+
+<img
+src="https://images.unsplash.com/photo-1515169067868-5387ec356754?w=800"
+alt="Preço">
+
+<h2 data-i18n="card8Title">
+
+Preço de Venda
+
+</h2>
+
+<p data-i18n="card8Text">
+
+É o valor pago pelo cliente.
+
+</p>
+
+</div>
+
+<!-- CARD 9 -->
+
+<div class="card">
+
+<img
+src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800"
+alt="Custo variável">
+
+<h2 data-i18n="card9Title">
+
+Custo Variável
+
+</h2>
+
+<p data-i18n="card9Text">
+
+É o custo que só existe quando acontece uma venda.
+
+</p>
+
+</div>
+
+<!-- CARD 10 -->
+
+<div class="card">
+
+<img
+src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800"
+alt="Custo Fixo">
+
+<h2 data-i18n="card10Title">
+
+Custo Fixo
+
+</h2>
+
+<p data-i18n="card10Text">
+
+É uma despesa que existe mesmo sem vender nada.
+
+</p>
+
+</div>
+
+<!-- CARD 11 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800" alt="Fluxo de Caixa">
+
+<h2 data-i18n="card11Title">
+Fluxo de Caixa
+</h2>
+
+<p data-i18n="card11Text">
+É o controle de todo dinheiro que entra e sai da empresa.
+</p>
+
+<div class="example">
+<strong data-i18n="example">Exemplo:</strong>
+
+<span data-i18n="card11Example">
+Anotar todas as vendas e todas as despesas do dia.
+</span>
+
+</div>
+
+</div>
+
+<!-- CARD 12 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?w=800" alt="Investimento">
+
+<h2 data-i18n="card12Title">
+Investimento
+</h2>
+
+<p data-i18n="card12Text">
+Dinheiro usado para fazer a empresa crescer.
+</p>
+
+<div class="example">
+<strong data-i18n="example">Exemplo:</strong>
+
+<span data-i18n="card12Example">
+Comprar um computador novo ou uma máquina.
+</span>
+
+</div>
+
+</div>
+
+<!-- CARD 13 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1554224154-22dec7ec8818?w=800" alt="Capital">
+
+<h2 data-i18n="card13Title">
+Capital
+</h2>
+
+<p data-i18n="card13Text">
+É o dinheiro disponível para iniciar ou manter um negócio.
+</p>
+
+</div>
+
+<!-- CARD 14 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1521790361543-f645cf042ec4?w=800" alt="Cliente">
+
+<h2 data-i18n="card14Title">
+Cliente
+</h2>
+
+<p data-i18n="card14Text">
+Pessoa ou empresa que compra produtos ou serviços.
+</p>
+
+</div>
+
+<!-- CARD 15 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800" alt="Fornecedor">
+
+<h2 data-i18n="card15Title">
+Fornecedor
+</h2>
+
+<p data-i18n="card15Text">
+Pessoa ou empresa que vende produtos para o seu negócio.
+</p>
+
+</div>
+
+<!-- CARD 16 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800" alt="Planejamento">
+
+<h2 data-i18n="card16Title">
+Planejamento
+</h2>
+
+<p data-i18n="card16Text">
+Organizar as ações antes de começar um trabalho.
+</p>
+
+</div>
+
+<!-- CARD 17 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800" alt="Produtividade">
+
+<h2 data-i18n="card17Title">
+Produtividade
+</h2>
+
+<p data-i18n="card17Text">
+Produzir mais gastando menos tempo e recursos.
+</p>
+
+</div>
+
+<!-- CARD 18 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800" alt="Equipe">
+
+<h2 data-i18n="card18Title">
+Equipe
+</h2>
+
+<p data-i18n="card18Text">
+Grupo de pessoas que trabalha para alcançar o mesmo objetivo.
+</p>
+
+</div>
+
+<!-- CARD 19 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800" alt="Liderança">
+
+<h2 data-i18n="card19Title">
+Liderança
+</h2>
+
+<p data-i18n="card19Text">
+Capacidade de orientar e motivar pessoas.
+</p>
+
+</div>
+
+<!-- CARD 20 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800" alt="Empreendedorismo">
+
+<h2 data-i18n="card20Title">
+Empreendedorismo
+</h2>
+
+<p data-i18n="card20Text">
+Criar soluções para resolver problemas e gerar renda.
+</p>
+
+<div class="example">
+
+<strong data-i18n="example">
+Exemplo:
+</strong>
+
+<span data-i18n="card20Example">
+Criar uma empresa como a Deeclay Tools para ajudar pessoas e ganhar dinheiro.
+</span>
+
+</div>
+
+</div>
+    
+
+
+</div>
+
+
+
+
+
+<script >
+    
+/* ===========================
+   SISTEMA DE IDIOMAS
+=========================== */
+
+const translations = {
+
+pt:{
+
+title:"📚 Gestão Explicada",
+
+subtitle:"Aprenda os principais conceitos de gestão de forma simples.",
+
+loading:"A carregar...",
+
+search:"Pesquisar...",
+
+back:"Voltar",
+card1Title:"📊 Gestão",
+
+card1Text:"Gestão é organizar pessoas, dinheiro, tempo e recursos para alcançar objetivos de forma eficiente.",
+
+
+card2Title:"🎯 Objetivo",
+
+card2Text:"É o resultado que uma empresa deseja alcançar dentro de um determinado período.",
+
+
+card3Title:"💰 Receita",
+
+card3Text:"É todo o dinheiro que entra na empresa através das vendas de produtos ou serviços.",
+
+
+card4Title:"💸 Despesa",
+
+card4Text:"É todo o dinheiro que sai da empresa para pagar contas e manter o negócio funcionando.",
+
+
+card5Title:"📦 Estoque",
+
+card5Text:"São todos os produtos ou mercadorias que a empresa possui para vender.",
+
+
+card6Title:"📈 Lucro",
+
+card6Text:"É o dinheiro que sobra depois de pagar todas as despesas e custos.",
+
+
+card7Title:"📉 Prejuízo",
+
+card7Text:"Acontece quando a empresa gasta mais dinheiro do que recebe.",
+
+
+card8Title:"🏢 Empresa",
+
+card8Text:"É uma organização criada para vender produtos ou prestar serviços.",
+
+
+card9Title:"👥 Cliente",
+
+card9Text:"Pessoa ou empresa que compra produtos ou serviços.",
+
+
+card10Title:"🤝 Fornecedor",
+
+card10Text:"Pessoa ou empresa que fornece produtos, matérias-primas ou serviços para o negócio.",
+example:"Exemplo:",
+
+card1Example:"Uma zungueira organiza o dinheiro das vendas para saber quanto ganhou.",
+
+card2Example:"Você vende um produto por 5.000 Kz. Sua receita foi 5.000 Kz.",
+
+card3Example:"Pagamento da energia, internet ou renda.",
+
+card11Example:"Anotar todas as vendas e todas as despesas do dia.",
+
+card12Example:"Comprar um computador novo ou uma máquina.",
+
+card20Example:"Criar uma empresa como a Deeclay Tools para ajudar pessoas e ganhar dinheiro."
+
+},
+
+
+
+en:{
+
+title:"📚 Business Management Explained",
+
+subtitle:"Learn the main management concepts in a simple way.",
+
+loading:"Loading...",
+
+search:"Search...",
+
+back:"Back",
+
+
+card1Title:"📊 Management",
+
+card1Text:"Management is organizing people, money, time and resources to achieve goals efficiently.",
+
+
+card2Title:"🎯 Goal",
+
+card2Text:"It is the result that a company wants to achieve within a certain period.",
+
+
+card3Title:"💰 Revenue",
+
+card3Text:"It is all the money a company receives from selling products or services.",
+
+
+card4Title:"💸 Expense",
+
+card4Text:"It is all the money the company spends to keep the business running.",
+
+
+card5Title:"📦 Inventory",
+
+card5Text:"These are all products or goods available for sale.",
+
+
+card6Title:"📈 Profit",
+
+card6Text:"Money remaining after paying all costs and expenses.",
+
+
+card7Title:"📉 Loss",
+
+card7Text:"It happens when the company spends more money than it earns.",
+
+
+card8Title:"🏢 Company",
+
+card8Text:"An organization created to sell products or provide services.",
+
+
+card9Title:"👥 Customer",
+
+card9Text:"A person or company that buys products or services.",
+
+
+card10Title:"🤝 Supplier",
+
+card10Text:"A person or company that provides products, materials or services.",
+example:"Example:",
+
+card1Example:"A street seller organizes sales money to know how much she earned.",
+
+card2Example:"You sell a product for 5,000 Kz. Your revenue was 5,000 Kz.",
+
+card3Example:"Payment for electricity, internet or rent.",
+
+card11Example:"Recording all daily sales and expenses.",
+
+card12Example:"Buying a new computer or machine.",
+
+card20Example:"Creating a company like Deeclay Tools to help people and make money."
+
+},
+
+
+
+es:{
+
+title:"📚 Gestión Explicada",
+
+subtitle:"Aprende los principales conceptos de gestión de forma sencilla.",
+
+loading:"Cargando...",
+
+search:"Buscar...",
+
+back:"Volver",
+
+
+card1Title:"📊 Gestión",
+
+card1Text:"La gestión consiste en organizar personas, dinero, tiempo y recursos para alcanzar objetivos.",
+
+
+card2Title:"🎯 Objetivo",
+
+card2Text:"Es el resultado que una empresa desea alcanzar.",
+
+
+card3Title:"💰 Ingresos",
+
+card3Text:"Es todo el dinero que entra por las ventas.",
+
+
+card4Title:"💸 Gasto",
+
+card4Text:"Es todo el dinero que sale para mantener el negocio.",
+
+
+card5Title:"📦 Inventario",
+
+card5Text:"Son todos los productos disponibles para vender.",
+
+
+card6Title:"📈 Ganancia",
+
+card6Text:"Dinero que queda después de pagar todos los gastos.",
+
+
+card7Title:"📉 Pérdida",
+
+card7Text:"Ocurre cuando la empresa gasta más de lo que gana.",
+
+
+card8Title:"🏢 Empresa",
+
+card8Text:"Organización creada para vender productos o prestar servicios.",
+
+
+card9Title:"👥 Cliente",
+
+card9Text:"Persona o empresa que compra productos o servicios.",
+
+
+card10Title:"🤝 Proveedor",
+
+card10Text:"Persona o empresa que suministra productos o servicios.",
+
+example:"Ejemplo:",
+
+card1Example:"Una vendedora organiza el dinero de las ventas para saber cuánto ganó.",
+
+card2Example:"Vendes un producto por 5.000 Kz. Tu ingreso fue de 5.000 Kz.",
+
+card3Example:"Pago de electricidad, internet o alquiler.",
+
+card11Example:"Anotar todas las ventas y gastos del día.",
+
+card12Example:"Comprar una computadora nueva o una máquina.",
+
+card20Example:"Crear una empresa como Deeclay Tools para ayudar a personas y ganar dinero."
+},
+
+
+
+fr:{
+
+title:"📚 Gestion expliquée",
+
+subtitle:"Apprenez les principaux concepts de gestion simplement.",
+
+loading:"Chargement...",
+
+search:"Rechercher...",
+
+back:"Retour",
+
+
+card1Title:"📊 Gestion",
+
+card1Text:"La gestion consiste à organiser les personnes, l'argent, le temps et les ressources.",
+
+
+card2Title:"🎯 Objectif",
+
+card2Text:"Résultat qu'une entreprise souhaite atteindre.",
+
+
+card3Title:"💰 Revenus",
+
+card3Text:"Tout l'argent gagné grâce aux ventes.",
+
+
+card4Title:"💸 Dépense",
+
+card4Text:"Tout l'argent dépensé pour faire fonctionner l'entreprise.",
+
+
+card5Title:"📦 Stock",
+
+card5Text:"Tous les produits disponibles à la vente.",
+
+
+card6Title:"📈 Bénéfice",
+
+card6Text:"Argent restant après le paiement de toutes les dépenses.",
+
+
+card7Title:"📉 Perte",
+
+card7Text:"Lorsque l'entreprise dépense plus qu'elle ne gagne.",
+
+
+card8Title:"🏢 Entreprise",
+
+card8Text:"Organisation qui vend des produits ou fournit des services.",
+
+
+card9Title:"👥 Client",
+
+card9Text:"Personne ou entreprise qui achète des produits ou services.",
+
+
+card10Title:"🤝 Fournisseur",
+
+card10Text:"Personne ou entreprise qui fournit des produits ou services.",
+example:"Exemple:",
+
+card1Example:"Une vendeuse organise l'argent des ventes pour savoir combien elle a gagné.",
+
+card2Example:"Vous vendez un produit à 5 000 Kz. Votre revenu est de 5 000 Kz.",
+
+card3Example:"Paiement de l'électricité, internet ou loyer.",
+
+card11Example:"Noter toutes les ventes et toutes les dépenses du jour.",
+
+card12Example:"Acheter un nouvel ordinateur ou une machine.",
+
+card20Example:"Créer une entreprise comme Deeclay Tools pour aider les personnes et gagner de l'argent."
+
+}
+
+};
+
+
+
+const supported=["pt","en","es","fr"];
+
+
+
+function aplicarIdioma(lang){
+
+const t = translations[lang] || translations.pt;
+
+document.querySelectorAll("[data-i18n]").forEach(el=>{
+
+const key = el.dataset.i18n;
+
+if(t[key]){
+
+el.innerHTML = t[key];
+
+}
+
+});
+
+localStorage.setItem("lang",lang);
+
+}
+/* ==========================
+   CARREGAR IDIOMA
+========================== */
+
+window.onload = function () {
+
+    let saved = localStorage.getItem("lang");
+
+    let browser = (navigator.language || "pt").substring(0,2);
+
+    let lang = "pt";
+
+    if(saved && supported.includes(saved)){
+        lang = saved;
+    }else if(supported.includes(browser)){
+        lang = browser;
+    }
+
+    aplicarIdioma(lang);
+
+};
+
+
+/* ==========================
+   BOTÃO VOLTAR
+========================== */
+
+function voltar(){
+
+    document.getElementById("loading").style.display = "flex";
+
+    setTimeout(()=>{
+
+        window.location.href = "free.html";
+
+    },1200);
+
+}
+
+
+/* ==========================
+   BOTÃO FÍSICO ANDROID
+========================== */
+
+history.pushState(null,null,location.href);
+
+window.addEventListener("popstate",()=>{
+
+    voltar();
+
+});
+
+
+/* ==========================
+   EFEITO NOS CARDS
+========================== */
+
+const cards = document.querySelectorAll(".card");
+
+const observer = new IntersectionObserver((entries)=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+            entry.target.classList.add("show");
+
+        }
+
+    });
+
+},{
+    threshold:0.15
+});
+
+cards.forEach(card=>{
+
+    observer.observe(card);
+
+});
+</script>
+
+</body>
+</html>

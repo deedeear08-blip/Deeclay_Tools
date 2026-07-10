@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Deeclay Tools</title>
+
+<style>
+    /* =========================
+RESET
+========================= */
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+
+}
+
+
+
+/* =========================
+BODY
+========================= */
+
+
+body{
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:20px;
+
+
+background:
+
+radial-gradient(circle at top,#1b4d8f 0%,transparent 35%),
+
+radial-gradient(circle at bottom right,#0b7d4e 0%,transparent 30%),
+
+linear-gradient(135deg,#08121f,#10243d,#132b47);
+
+
+color:white;
+
+}
+
+
+
+/* =========================
+CONTAINER
+========================= */
+
+
+.container{
+
+
+width:100%;
+
+max-width:900px;
+
+
+text-align:center;
+
+
+background:rgba(15,25,45,.88);
+
+
+backdrop-filter:blur(12px);
+
+
+border:1px solid rgba(255,255,255,.08);
+
+
+border-radius:24px;
+
+
+padding:50px 40px;
+
+
+}
+
+
+
+
+
+/* =========================
+IDIOMA
+========================= */
+
+
+.lang-switch{
+
+margin-bottom:20px;
+
+}
+
+
+select{
+
+
+padding:10px;
+
+
+border-radius:10px;
+
+
+background:rgba(255,255,255,.1);
+
+
+color:white;
+
+
+border:none;
+
+
+cursor:pointer;
+
+}
+
+
+
+/* =========================
+TÍTULO
+========================= */
+
+
+h1{
+
+
+font-size:38px;
+
+
+color:#ffd54f;
+
+
+margin-bottom:15px;
+
+
+}
+
+
+
+
+
+/* =========================
+DESCRIÇÃO
+========================= */
+
+
+.description{
+
+
+margin:auto;
+
+
+max-width:700px;
+
+
+font-size:18px;
+
+
+line-height:1.8;
+
+
+color:#d7e3f0;
+
+
+}
+
+
+
+.highlight{
+
+
+color:#36d399;
+
+
+font-weight:bold;
+
+
+}
+
+
+
+
+
+/* =========================
+FEATURES
+========================= */
+
+
+.features{
+
+
+margin-top:35px;
+
+
+text-align:left;
+
+
+max-width:550px;
+
+
+margin-left:auto;
+
+
+margin-right:auto;
+
+
+
+padding:22px 28px;
+
+
+
+background:rgba(255,255,255,.05);
+
+
+
+border-left:5px solid #36d399;
+
+
+
+border-radius:14px;
+
+
+
+line-height:2;
+
+
+}
+
+
+
+
+
+/* =========================
+BOTÕES
+========================= */
+
+
+.buttons{
+
+
+display:flex;
+
+
+justify-content:center;
+
+
+gap:20px;
+
+
+flex-wrap:wrap;
+
+
+margin-top:35px;
+
+
+}
+
+
+
+
+
+button{
+
+
+border:none;
+
+
+border-radius:12px;
+
+
+padding:15px 34px;
+
+
+font-size:16px;
+
+
+font-weight:bold;
+
+
+cursor:pointer;
+
+
+transition:.3s;
+
+
+}
+
+
+
+
+button:hover{
+
+
+transform:translateY(-4px);
+
+
+}
+
+
+
+
+
+.free{
+
+
+background:#16a34a;
+
+
+color:white;
+
+
+}
+
+
+
+
+
+.plus{
+
+
+background:#f4b400;
+
+
+color:#101010;
+
+
+}
+
+
+
+
+
+
+/* =========================
+MODAL PLUS
+========================= */
+
+
+.modal{
+
+
+position:fixed;
+
+
+inset:0;
+
+
+display:none;
+
+
+justify-content:center;
+
+
+align-items:center;
+
+
+background:rgba(0,0,0,.75);
+
+
+z-index:99999;
+
+
+}
+
+
+
+
+
+.modal-box{
+
+
+width:90%;
+
+
+max-width:420px;
+
+
+background:#132b47;
+
+
+padding:30px;
+
+
+border-radius:20px;
+
+
+text-align:center;
+
+
+border:2px solid #f4b400;
+
+
+animation:zoom .35s;
+
+
+box-shadow:0 0 30px rgba(54,211,153,.3);
+
+
+}
+
+
+
+
+
+.modal-box h2{
+
+
+color:#ffd54f;
+
+
+margin-bottom:15px;
+
+
+}
+
+
+
+
+
+.modal-box p{
+
+
+line-height:1.7;
+
+
+color:#d7e3f0;
+
+
+}
+
+
+
+
+
+.future{
+
+
+text-align:left;
+
+
+margin:20px 0;
+
+
+}
+
+
+
+
+
+.future p{
+
+
+margin:12px 0;
+
+
+}
+
+
+
+
+.coming{
+
+
+background:#f4b400;
+
+
+color:#111;
+
+
+padding:12px;
+
+
+border-radius:10px;
+
+
+font-weight:bold;
+
+
+margin-top:20px;
+
+
+}
+
+
+
+
+
+@keyframes zoom{
+
+
+from{
+
+transform:scale(.7);
+
+opacity:0;
+
+}
+
+
+to{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+/* =========================
+SUGESTÕES
+========================= */
+
+
+.suggestion-box{
+
+
+margin-top:45px;
+
+
+padding:25px;
+
+
+background:rgba(255,255,255,.05);
+
+
+border-radius:18px;
+
+
+border:1px solid rgba(255,255,255,.08);
+
+
+}
+
+
+
+
+
+.suggestion-box h3{
+
+
+color:#36d399;
+
+
+margin-bottom:10px;
+
+
+}
+
+
+
+
+.suggestion-box p{
+
+
+color:#d7e3f0;
+
+
+margin-bottom:15px;
+
+
+line-height:1.6;
+
+
+}
+
+
+
+
+
+.suggestion-box textarea{
+
+
+width:100%;
+
+
+padding:15px;
+
+
+border:none;
+
+
+outline:none;
+
+
+border-radius:12px;
+
+
+resize:vertical;
+
+
+min-height:120px;
+
+
+font-size:15px;
+
+
+font-family:Arial;
+
+
+}
+
+
+
+
+
+.sendSuggestion{
+
+
+margin-top:15px;
+
+
+background:#0ea5e9;
+
+
+color:white;
+
+
+width:100%;
+
+
+}
+
+
+
+
+.sendSuggestion:hover{
+
+
+transform:translateY(-3px);
+
+
+}
+
+
+
+
+
+
+
+/* =========================
+LOADING
+========================= */
+
+
+#loading{
+
+
+position:fixed;
+
+
+inset:0;
+
+
+background:rgba(0,0,0,.6);
+
+
+display:none;
+
+
+justify-content:center;
+
+
+align-items:center;
+
+
+flex-direction:column;
+
+
+z-index:9999;
+
+
+}
+
+
+
+
+
+.spinner{
+
+
+width:60px;
+
+
+height:60px;
+
+
+border:5px solid rgba(255,255,255,.2);
+
+
+border-top:5px solid #36d399;
+
+
+border-radius:50%;
+
+
+animation:spin 1s linear infinite;
+
+
+}
+
+
+
+
+
+@keyframes spin{
+
+
+to{
+
+transform:rotate(360deg);
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+/* =========================
+RESPONSIVO
+========================= */
+
+
+@media(max-width:600px){
+
+
+.container{
+
+
+padding:35px 20px;
+
+
+}
+
+
+
+h1{
+
+
+font-size:30px;
+
+
+}
+
+
+
+.description{
+
+
+font-size:16px;
+
+
+}
+
+
+
+button{
+
+
+width:100%;
+
+
+}
+
+
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<!-- IDIOMAS -->
+
+<div class="lang-switch">
+
+<select id="langSelect" onchange="mudarIdioma(this.value)">
+
+<option value="pt">🇵🇹 Português</option>
+
+<option value="en">🇺🇸 English</option>
+
+<option value="es">🇪🇸 Español</option>
+
+<option value="fr">🇫🇷 Français</option>
+
+</select>
+
+</div>
+
+
+
+<h1>
+Deeclay Tools
+</h1>
+
+
+
+<p class="description">
+
+
+<span data-i18n="desc0"></span>
+
+
+<span class="highlight" data-i18n="business"></span>,
+
+
+<span class="highlight" data-i18n="finance"></span>
+
+e
+
+
+<span class="highlight" data-i18n="productivity"></span>
+
+
+
+<br><br>
+
+
+<span data-i18n="desc1"></span>
+
+
+<br><br>
+
+
+<span data-i18n="desc2"></span>
+
+
+</p>
+
+
+
+
+
+<div class="features" data-i18n="features">
+
+
+</div>
+
+
+
+
+
+<div class="buttons">
+
+
+<button 
+class="free"
+onclick="goHome()"
+data-i18n="btnFree">
+
+</button>
+
+
+
+
+<button
+
+class="plus"
+
+onclick="mostrarPlus()"
+
+data-i18n="btnPlus">
+
+</button>
+
+
+</div>
+
+
+
+
+<!-- MODAL PLUS -->
+
+
+<div id="plusModal" class="modal">
+
+
+<div class="modal-box">
+
+
+<h2 data-i18n="plusTitle">
+
+🚀 Deeclay Tools Plus
+
+</h2>
+
+
+
+<p data-i18n="plusMessage">
+
+</p>
+
+
+
+<div class="future">
+
+
+<p data-i18n="future1">
+
+</p>
+
+
+<p data-i18n="future2">
+
+</p>
+
+
+<p data-i18n="future3">
+
+</p>
+
+
+<p data-i18n="future4">
+
+</p>
+
+
+</div>
+
+
+
+
+<div class="coming">
+
+
+🔥 <strong data-i18n="coming">
+
+Em breve...
+
+</strong>
+
+
+</div>
+
+
+
+
+<button
+
+class="free"
+
+onclick="fecharPlus()"
+
+data-i18n="close">
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- EXPERIÊNCIA DO USUÁRIO -->
+
+
+<div class="suggestion-box">
+
+
+<h3 data-i18n="experienceTitle">
+
+⭐ A sua experiência importa
+
+</h3>
+
+
+
+
+<p data-i18n="experienceText">
+
+</p>
+
+
+
+
+
+<textarea
+
+id="experience"
+
+data-i18n-placeholder="experiencePlaceholder"
+
+placeholder="Conte-nos a sua opinião...">
+
+</textarea>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- SUGESTÃO -->
+
+
+<div class="suggestion-box">
+
+
+<h3 data-i18n="suggestTitle">
+
+💡 Ajude-nos a melhorar a Deeclay Tools
+
+</h3>
+
+
+
+<p data-i18n="suggestText">
+
+</p>
+
+
+
+
+<textarea
+
+id="suggestion"
+
+data-i18n-placeholder="suggestPlaceholder"
+
+placeholder="Escreva a sua sugestão...">
+
+</textarea>
+
+
+
+
+
+<button
+
+class="sendSuggestion"
+
+onclick="enviarSugestao()"
+
+data-i18n="sendEmail">
+
+</button>
+
+
+
+
+
+<button
+
+class="sendSuggestion"
+
+onclick="enviarWhatsapp()"
+
+data-i18n="sendWhatsapp">
+
+</button>
+
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- LOADING -->
+
+
+<div id="loading">
+
+
+<div class="spinner"></div>
+
+
+<p data-i18n="loading">
+
+Processando...
+
+</p>
+
+
+</div>
+
+
+<script >
+    /* =========================
+   IDIOMAS DEECLAY TOOLS
+========================= */
+
+
+const translations = {
+
+
+pt:{
+
+
+business:"negócios",
+
+finance:"finanças",
+
+productivity:"produtividade",
+
+
+
+desc0:
+"Plataforma de ferramentas online criada para resolver problemas reais de ",
+
+
+
+desc1:
+"Economize tempo, tome melhores decisões e utilize ferramentas práticas para empreendedores e empresas.",
+
+
+
+desc2:
+"Algumas ferramentas são gratuitas, outras fazem parte do plano Plus.",
+
+
+
+features:
+"✔ Calculadoras financeiras <br> ✔ Orçamentos <br> ✔ Conversores <br> ✔ Ferramentas de produtividade",
+
+
+
+
+btnFree:
+"Acessar Free",
+
+
+
+btnPlus:
+"Acessar Plus",
+
+
+
+loading:
+"Processando...",
+
+
+
+
+/* PLUS */
+
+
+plusTitle:
+"🚀 Deeclay Tools Plus",
+
+
+
+plusMessage:
+"Estamos a desenvolver uma versão muito mais poderosa da Deeclay Tools para ajudar empreendedores e empresas a organizar melhor os seus negócios.",
+
+
+
+future1:
+"✅ Ferramentas profissionais",
+
+
+future2:
+"✅ Relatórios inteligentes",
+
+
+future3:
+"✅ Inteligência Artificial para decisões",
+
+
+future4:
+"✅ Recursos exclusivos para empresas",
+
+
+
+coming:
+"Em breve...",
+
+
+
+close:
+"Fechar",
+
+
+
+
+
+/* EXPERIÊNCIA */
+
+
+experienceTitle:
+"⭐ A sua experiência importa",
+
+
+
+experienceText:
+"Como foi a sua experiência usando a Deeclay Tools? O que podemos melhorar ou adicionar?",
+
+
+
+experiencePlaceholder:
+"Conte-nos a sua opinião...",
+
+
+
+
+
+
+/* SUGESTÃO */
+
+
+suggestTitle:
+"💡 Ajude-nos a melhorar a Deeclay Tools",
+
+
+
+suggestText:
+"Que ferramenta ou função gostaria de ver na plataforma?",
+
+
+
+suggestPlaceholder:
+"Escreva a sua sugestão aqui...",
+
+
+
+sendEmail:
+"📧 Enviar sugestão por Email",
+
+
+
+sendWhatsapp:
+"💬 Enviar por WhatsApp",
+
+
+
+suggestAlert:
+"Escreva uma mensagem primeiro.",
+
+
+
+emailSubject:
+"Sugestão para Deeclay Tools",
+
+
+
+emailBody:
+"Olá!\n\nTenho uma sugestão ou opinião sobre a Deeclay Tools:\n\n"
+
+},
+
+
+
+
+
+
+
+en:{
+
+
+business:"business",
+
+finance:"finance",
+
+productivity:"productivity",
+
+
+
+desc0:
+"Online tools platform created to solve real problems of ",
+
+
+
+desc1:
+"Save time, make better decisions and use practical tools for entrepreneurs and businesses.",
+
+
+
+desc2:
+"Some tools are free, others are part of the Plus plan.",
+
+
+
+features:
+"✔ Financial calculators <br> ✔ Budgets <br> ✔ Converters <br> ✔ Productivity tools",
+
+
+
+
+btnFree:
+"Access Free",
+
+
+
+btnPlus:
+"Access Plus",
+
+
+
+loading:
+"Processing...",
+
+
+
+
+
+plusTitle:
+"🚀 Deeclay Tools Plus",
+
+
+
+plusMessage:
+"We are developing a more powerful version of Deeclay Tools to help entrepreneurs and companies manage their businesses better.",
+
+
+
+future1:
+"✅ Professional tools",
+
+
+future2:
+"✅ Smart reports",
+
+
+future3:
+"✅ Artificial Intelligence for decisions",
+
+
+future4:
+"✅ Exclusive business features",
+
+
+
+coming:
+"Coming soon...",
+
+
+
+close:
+"Close",
+
+
+
+
+
+experienceTitle:
+"⭐ Your experience matters",
+
+
+
+experienceText:
+"How was your experience using Deeclay Tools? What can we improve or add?",
+
+
+
+experiencePlaceholder:
+"Tell us your opinion...",
+
+
+
+
+
+suggestTitle:
+"💡 Help us improve Deeclay Tools",
+
+
+
+suggestText:
+"What tool or feature would you like to see on the platform?",
+
+
+
+suggestPlaceholder:
+"Write your suggestion here...",
+
+
+
+sendEmail:
+"📧 Send suggestion by Email",
+
+
+
+sendWhatsapp:
+"💬 Send via WhatsApp",
+
+
+
+suggestAlert:
+"Write a message first.",
+
+
+
+emailSubject:
+"Suggestion for Deeclay Tools",
+
+
+
+emailBody:
+"Hello!\n\nI have a suggestion or opinion about Deeclay Tools:\n\n"
+
+},
+
+
+
+
+
+
+
+es:{
+
+
+business:"negocios",
+
+finance:"finanzas",
+
+productivity:"productividad",
+
+
+
+desc0:
+"Plataforma de herramientas online creada para resolver problemas reales de ",
+
+
+
+desc1:
+"Ahorra tiempo, toma mejores decisiones y utiliza herramientas prácticas para emprendedores y empresas.",
+
+
+
+desc2:
+"Algunas herramientas son gratuitas, otras forman parte del plan Plus.",
+
+
+
+features:
+"✔ Calculadoras financieras <br> ✔ Presupuestos <br> ✔ Conversores <br> ✔ Herramientas de productividad",
+
+
+
+btnFree:
+"Acceder Gratis",
+
+
+
+btnPlus:
+"Acceder Plus",
+
+
+
+loading:
+"Procesando...",
+
+
+
+
+plusTitle:
+"🚀 Deeclay Tools Plus",
+
+
+
+plusMessage:
+"Estamos desarrollando una versión más poderosa de Deeclay Tools para ayudar a emprendedores y empresas.",
+
+
+
+future1:
+"✅ Herramientas profesionales",
+
+
+future2:
+"✅ Informes inteligentes",
+
+
+future3:
+"✅ Inteligencia Artificial para decisiones",
+
+
+future4:
+"✅ Recursos exclusivos para empresas",
+
+
+
+coming:
+"Próximamente...",
+
+
+
+close:
+"Cerrar",
+
+
+
+
+experienceTitle:
+"⭐ Tu experiencia importa",
+
+
+
+experienceText:
+"¿Cómo fue tu experiencia usando Deeclay Tools? ¿Qué podemos mejorar o añadir?",
+
+
+
+experiencePlaceholder:
+"Cuéntanos tu opinión...",
+
+
+
+
+suggestTitle:
+"💡 Ayúdanos a mejorar Deeclay Tools",
+
+
+
+suggestText:
+"¿Qué herramienta o función te gustaría ver en la plataforma?",
+
+
+
+suggestPlaceholder:
+"Escribe tu sugerencia aquí...",
+
+
+
+sendEmail:
+"📧 Enviar sugerencia por Email",
+
+
+
+sendWhatsapp:
+"💬 Enviar por WhatsApp",
+
+
+
+suggestAlert:
+"Escribe un mensaje primero.",
+
+
+
+emailSubject:
+"Sugerencia para Deeclay Tools",
+
+
+
+emailBody:
+"¡Hola!\n\nTengo una sugerencia u opinión sobre Deeclay Tools:\n\n"
+
+},
+
+
+
+
+
+
+
+fr:{
+
+
+business:"entreprises",
+
+finance:"finances",
+
+productivity:"productivité",
+
+
+
+desc0:
+"Plateforme d’outils en ligne créée pour résoudre des problèmes réels de ",
+
+
+
+desc1:
+"Gagnez du temps, prenez de meilleures décisions et utilisez des outils pratiques pour les entrepreneurs et les entreprises.",
+
+
+
+desc2:
+"Certains outils sont gratuits, d’autres font partie du plan Plus.",
+
+
+
+features:
+"✔ Calculatrices financières <br> ✔ Budgets <br> ✔ Convertisseurs <br> ✔ Outils de productivité",
+
+
+
+btnFree:
+"Accéder Gratuit",
+
+
+
+btnPlus:
+"Accéder Plus",
+
+
+
+loading:
+"Chargement...",
+
+
+
+
+plusTitle:
+"🚀 Deeclay Tools Plus",
+
+
+
+plusMessage:
+"Nous développons une version plus puissante de Deeclay Tools pour aider les entrepreneurs et les entreprises.",
+
+
+
+future1:
+"✅ Outils professionnels",
+
+
+future2:
+"✅ Rapports intelligents",
+
+
+future3:
+"✅ Intelligence Artificielle",
+
+
+future4:
+"✅ Fonctionnalités exclusives",
+
+
+
+coming:
+"Bientôt...",
+
+
+
+close:
+"Fermer",
+
+
+
+
+experienceTitle:
+"⭐ Votre expérience compte",
+
+
+
+experienceText:
+"Comment avez-vous trouvé votre expérience avec Deeclay Tools ? Que pouvons-nous améliorer ?",
+
+
+
+experiencePlaceholder:
+"Partagez votre avis...",
+
+
+
+
+suggestTitle:
+"💡 Aidez-nous à améliorer Deeclay Tools",
+
+
+
+suggestText:
+"Quel outil ou fonctionnalité aimeriez-vous voir ?",
+
+
+
+suggestPlaceholder:
+"Écrivez votre suggestion ici...",
+
+
+
+sendEmail:
+"📧 Envoyer une suggestion par Email",
+
+
+
+sendWhatsapp:
+"💬 Envoyer par WhatsApp",
+
+
+
+suggestAlert:
+"Écrivez un message d'abord.",
+
+
+
+emailSubject:
+"Suggestion pour Deeclay Tools",
+
+
+
+emailBody:
+"Bonjour!\n\nJ'ai une suggestion ou un avis sur Deeclay Tools:\n\n"
+
+}
+
+
+};
+
+
+
+
+
+
+
+
+/* =========================
+   APLICAR IDIOMA
+========================= */
+
+
+function applyLang(lang){
+
+
+const t = translations[lang] || translations.pt;
+
+
+
+document.querySelectorAll("[data-i18n]").forEach(element=>{
+
+
+const key = element.getAttribute("data-i18n");
+
+
+
+if(t[key]){
+
+
+element.innerHTML=t[key];
+
+
+}
+
+
+});
+
+
+
+
+document.querySelectorAll("[data-i18n-placeholder]").forEach(element=>{
+
+
+const key = element.getAttribute("data-i18n-placeholder");
+
+
+
+if(t[key]){
+
+
+element.placeholder=t[key];
+
+
+}
+
+
+});
+
+
+
+
+localStorage.setItem("lang",lang);
+
+
+}
+
+
+
+
+
+
+
+/* =========================
+   MUDAR IDIOMA
+========================= */
+
+
+function mudarIdioma(lang){
+
+
+applyLang(lang);
+
+
+}
+
+
+
+
+
+
+
+/* =========================
+   INICIAR
+========================= */
+
+
+window.addEventListener("DOMContentLoaded",()=>{
+
+
+let lang=localStorage.getItem("lang") || "pt";
+
+
+
+applyLang(lang);
+
+
+
+let select=document.getElementById("langSelect");
+
+
+
+if(select){
+
+
+select.value=lang;
+
+
+}
+
+
+});
+
+
+
+
+
+
+
+
+/* =========================
+   MODAL PLUS
+========================= */
+
+
+function mostrarPlus(){
+
+const modal=document.getElementById("plusModal");
+
+
+if(modal){
+
+modal.style.display="flex";
+
+}
+
+}
+
+
+
+
+function fecharPlus(){
+
+const modal=document.getElementById("plusModal");
+
+
+if(modal){
+
+modal.style.display="none";
+
+}
+
+}
+
+
+
+
+/* Fechar clicando fora */
+
+window.addEventListener("click",(e)=>{
+
+
+const modal=document.getElementById("plusModal");
+
+
+if(e.target===modal){
+
+fecharPlus();
+
+}
+
+
+});
+
+
+
+
+
+
+
+/* =========================
+   BOTÃO FREE
+========================= */
+
+
+function goHome(){
+
+
+const loading=document.getElementById("loading");
+
+
+
+if(loading){
+
+
+loading.style.display="flex";
+
+
+}
+
+
+
+setTimeout(()=>{
+
+
+window.location.href="free.html";
+
+
+},1500);
+
+
+
+}
+
+
+
+
+
+
+
+
+/* =========================
+   ENVIAR EMAIL
+========================= */
+
+
+function enviarSugestao(){
+
+
+
+const lang=localStorage.getItem("lang") || "pt";
+
+
+const t=translations[lang];
+
+
+
+
+const sugestao=document
+.getElementById("suggestion")
+.value
+.trim();
+
+
+
+
+const experiencia=document
+.getElementById("experience")
+.value
+.trim();
+
+
+
+
+
+
+if(sugestao==="" && experiencia===""){
+
+
+alert(t.suggestAlert);
+
+
+return;
+
+
+}
+
+
+
+
+
+const mensagem=encodeURIComponent(
+
+
+`${t.emailBody}
+
+
+💡 Sugestão:
+
+${sugestao}
+
+
+
+⭐ Experiência do usuário:
+
+${experiencia}
+
+
+
+Deeclay Tools`
+
+);
+
+
+
+
+
+const assunto=encodeURIComponent(
+t.emailSubject
+);
+
+
+
+
+
+window.location.href=
+
+
+`mailto:deedeear.08@gmail.com?subject=${assunto}&body=${mensagem}`;
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+/* =========================
+   WHATSAPP
+========================= */
+
+
+function enviarWhatsapp(){
+
+
+
+const lang=localStorage.getItem("lang") || "pt";
+
+
+const t=translations[lang];
+
+
+
+
+const sugestao=document
+.getElementById("suggestion")
+.value
+.trim();
+
+
+
+
+
+const experiencia=document
+.getElementById("experience")
+.value
+.trim();
+
+
+
+
+
+
+if(sugestao==="" && experiencia===""){
+
+
+alert(t.suggestAlert);
+
+
+return;
+
+
+}
+
+
+
+
+
+
+
+const mensagem=encodeURIComponent(
+
+
+`${t.emailBody}
+
+
+💡 Sugestão:
+
+${sugestao}
+
+
+
+⭐ Experiência:
+
+${experiencia}
+
+
+
+Deeclay Tools`
+
+);
+
+
+
+
+
+
+
+window.open(
+
+
+`https://wa.me/244953423669?text=${mensagem}`,
+
+
+"_blank"
+
+
+);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+/* =========================
+   RESET LOADING
+========================= */
+
+
+window.addEventListener("pageshow",()=>{
+
+
+const loading=document.getElementById("loading");
+
+
+
+if(loading){
+
+
+loading.style.display="none";
+
+
+}
+
+
+
+});
+
+
+
+
+
+
+
+
+
+
+/* =========================
+   INICIALIZAÇÃO
+========================= */
+
+
+window.addEventListener("DOMContentLoaded",()=>{
+
+
+/* Restaurar idioma */
+
+
+const lang=
+localStorage.getItem("lang") || "pt";
+
+
+
+if(typeof applyLang==="function"){
+
+
+applyLang(lang);
+
+
+}
+
+
+
+
+
+
+/* Select idioma */
+
+
+const select=
+document.getElementById("langSelect");
+
+
+
+if(select){
+
+
+select.value=lang;
+
+
+
+select.addEventListener("change",()=>{
+
+
+mudarIdioma(select.value);
+
+
+});
+
+
+}
+
+
+
+
+});
+
+</script>
+
+
+
+</body>
+
+</html>

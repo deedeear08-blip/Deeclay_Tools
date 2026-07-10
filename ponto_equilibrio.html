@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title data-i18n="title">
+Ponto de Equilíbrio | Deeclay Tools
+</title>
+
+<style>
+    small{
+    display:block;
+    color:#cfe6ff;
+    font-size:12px;
+    line-height:1.5;
+    margin-bottom:15px;
+}
+    
+.status-box{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    margin-top:15px;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+}
+
+
+.dot{
+
+    width:12px;
+    height:12px;
+
+    border-radius:50%;
+
+}
+
+
+.red{
+
+    background:#ef4444;
+
+}
+
+
+.green{
+
+    background:#22c55e;
+
+}
+
+
+.loss-box{
+
+    background:rgba(239,68,68,.15);
+
+    color:#fecaca;
+
+}
+
+
+.profit-box{
+
+    background:rgba(34,197,94,.15);
+
+    color:#bbf7d0;
+
+}
+    
+.info{
+
+background:rgba(54,211,153,.10);
+
+border-left:4px solid #36d399;
+
+padding:15px;
+
+border-radius:10px;
+
+font-size:13px;
+
+line-height:1.6;
+
+color:#cfe6ff;
+
+margin-bottom:20px;
+
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+
+body{
+
+    background:linear-gradient(135deg,#08121f,#0f2a44,#123b5a);
+
+    color:white;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+
+}
+
+
+
+/* CONTAINER */
+
+.container{
+
+    width:100%;
+
+    max-width:550px;
+
+    background:rgba(0,0,0,.35);
+
+    padding:30px;
+
+    border-radius:18px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+
+
+/* BOTÃO VOLTAR */
+
+.back-btn{
+
+    width:44px;
+
+    height:44px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    color:#cfe6ff;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+
+.back-btn:hover{
+
+    color:#36d399;
+
+    border-color:#36d399;
+
+    transform:scale(1.05);
+
+}
+
+/* TITULO */
+
+h1{
+
+    text-align:center;
+
+    color:#ffd54f;
+
+    margin:15px 0 10px;
+
+}
+
+
+
+/* SUBTITULO */
+
+.subtitle{
+
+    text-align:center;
+
+    color:#cfe6ff;
+
+    font-size:14px;
+
+    line-height:1.5;
+
+    margin-bottom:25px;
+
+}
+
+/* LABEL */
+
+label{
+
+    display:block;
+
+    color:#cfe6ff;
+
+    font-size:13px;
+
+    margin-bottom:6px;
+
+}
+
+/* INPUT */
+
+input{
+
+    width:100%;
+
+    padding:13px;
+
+    margin-bottom:15px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:10px;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+}
+
+/* BOTÃO CALCULAR */
+
+button{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#36d399;
+
+    color:#08121f;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+
+button:hover{
+
+    background:#22c55e;
+
+}
+
+
+
+/* RESULTADO */
+
+.result{
+
+    margin-top:20px;
+
+    padding:20px;
+
+    background:rgba(255,255,255,.06);
+
+    border-radius:12px;
+
+    line-height:1.9;
+
+}
+
+
+
+/* DESTAQUE */
+
+.highlight{
+
+    color:#36d399;
+
+    font-weight:bold;
+
+}
+
+
+
+/* LOADING */
+
+#loading{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.6);
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    z-index:9999;
+
+}
+
+
+
+.spinner{
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    border:5px solid rgba(255,255,255,.2);
+
+    border-top:5px solid #36d399;
+
+    animation:girar 1s linear infinite;
+
+}
+
+
+
+@keyframes girar{
+
+from{
+
+transform:rotate(0deg);
+
+}
+
+to{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<div class="back-btn" onclick="voltar()">
+
+⬅
+
+</div>
+
+
+<h1 data-i18n="title">
+
+📊 Ponto de Equilíbrio
+
+</h1>
+
+
+<p class="subtitle" data-i18n="subtitle">
+
+Descubra quantas vendas precisa para não ter prejuízo.
+
+</p>
+
+
+<label data-i18n="fixed">
+🏢 Custos Fixos (Kz)
+</label>
+
+<input 
+type="number"
+id="custosFixos"
+placeholder="Ex: 100000">
+
+
+<small data-i18n="fixedInfo">
+
+São despesas que você paga mesmo sem vender nada.
+Ex: renda da loja, salário, energia, internet.
+
+</small>
+<label data-i18n="price">
+💰 Preço de venda por unidade (Kz)
+</label>
+
+<input 
+type="number"
+id="precoVenda"
+placeholder="Ex: 5000">
+
+
+<small data-i18n="priceInfo">
+
+É o valor que o cliente paga pelo seu produto ou serviço.
+
+Ex: compra por 3000 Kz e vende por 5000 Kz.
+
+</small>
+
+<label data-i18n="variable">
+📦 Custo variável por unidade (Kz)
+</label>
+
+<input 
+type="number"
+id="custoVariavel"
+placeholder="Ex: 3000">
+
+
+<small data-i18n="variableInfo">
+
+É o custo para produzir ou comprar cada unidade vendida.
+
+Ex: matéria-prima, mercadoria ou embalagem.
+
+</small>
+<div class="info" data-i18n="explain">
+
+💡 Como funciona:
+
+O ponto de equilíbrio mostra quantas vendas você precisa fazer para pagar todos os custos.
+
+Antes desse valor → prejuízo.
+
+Depois desse valor → começa o lucro.
+
+</div>
+
+<button onclick="calcular()" data-i18n="calculate">
+
+Calcular
+
+</button>
+
+
+
+<div class="result" id="resultado">
+
+<span data-i18n="waiting">
+
+Resultado aparecerá aqui...
+
+</span>
+
+</div>
+
+
+
+</div>
+
+
+
+<div id="loading">
+
+<div class="spinner"></div>
+
+<p data-i18n="loading">
+Processando...
+</p>
+
+</div>
+    <script>
+
+/* =========================
+   IDIOMAS
+========================= */
+
+const translations = {
+
+pt:{
+
+title:"📊 Ponto de Equilíbrio",
+
+subtitle:"Descubra quantas vendas precisa para não ter prejuízo.",
+
+fixed:"🏢 Custos Fixos (Kz)",
+
+fixedInfo:"São despesas que existem mesmo sem vender nada. Ex: renda, salário, energia e internet.",
+
+price:"💰 Preço de venda por unidade (Kz)",
+
+priceInfo:"É o valor que o cliente paga pelo seu produto ou serviço.",
+
+variable:"📦 Custo variável por unidade (Kz)",
+
+variableInfo:"É o custo para produzir ou comprar cada produto vendido. Ex: mercadoria, matéria-prima ou embalagem.",
+
+calculate:"Calcular",
+
+waiting:"Resultado aparecerá aqui...",
+
+loading:"Processando...",
+
+
+explain:"💡 O ponto de equilíbrio mostra quantas vendas são necessárias para pagar todos os custos.",
+
+summary:"📌 Resumo do cálculo",
+
+margin:"📈 Margem de contribuição:",
+
+units:"🛒 Precisa vender:",
+
+revenue:"💰 Receita necessária:",
+
+loss:"❌ Abaixo disso terá prejuízo.",
+
+profit:"✅ Acima disso começa o lucro.",
+
+error:"⚠️ Verifique os valores. O preço deve ser maior que o custo variável.",
+unit:"unidades",
+explain:`💡 Como funciona:<br><br>
+O ponto de equilíbrio mostra quantas vendas você precisa fazer para pagar todos os custos.<br><br>
+🔴 Antes desse valor → terá prejuízo.<br>
+🟢 Depois desse valor → começa o lucro.`
+
+},
+
+
+
+en:{
+
+title:"📊 Break-even Point",
+
+subtitle:"Find how many sales you need to avoid losses.",
+
+fixed:"🏢 Fixed Costs",
+
+fixedInfo:"Expenses that exist even without sales. Example: rent, salaries, electricity and internet.",
+
+price:"💰 Selling price per unit",
+
+priceInfo:"The amount the customer pays for your product or service.",
+
+variable:"📦 Variable cost per unit",
+
+variableInfo:"Cost to produce or buy each product sold.",
+
+calculate:"Calculate",
+
+waiting:"Result will appear here...",
+
+loading:"Processing...",
+
+
+explain:"💡 Break-even shows how many sales are needed to cover all costs.",
+
+summary:"📌 Calculation summary",
+
+margin:"📈 Contribution margin:",
+
+units:"🛒 You need to sell:",
+
+revenue:"💰 Required revenue:",
+
+loss:"❌ Below this means loss.",
+
+profit:"✅ Above this means profit.",
+
+error:"⚠️ Check values. Selling price must be higher than variable cost.",
+unit:"units",
+explain:`💡 How it works:<br><br>
+The break-even point shows how many sales you need to cover all your costs.<br><br>
+🔴 Below this point → you will make a loss.<br>
+🟢 Above this point → you start making a profit.`
+
+},
+
+
+
+es:{
+
+title:"📊 Punto de Equilibrio",
+
+subtitle:"Descubre cuántas ventas necesitas para no tener pérdidas.",
+
+fixed:"🏢 Costos Fijos",
+
+fixedInfo:"Gastos que existen aunque no vendas. Ej: alquiler, salarios y energía.",
+
+price:"💰 Precio de venta por unidad",
+
+priceInfo:"El valor que paga el cliente por tu producto o servicio.",
+
+variable:"📦 Costo variable por unidad",
+
+variableInfo:"Costo para producir o comprar cada unidad vendida.",
+
+calculate:"Calcular",
+
+waiting:"El resultado aparecerá aquí...",
+
+loading:"Procesando...",
+
+
+summary:"📌 Resumen del cálculo",
+
+margin:"📈 Margen de contribución:",
+
+units:"🛒 Necesitas vender:",
+
+revenue:"💰 Ingreso necesario:",
+
+loss:"❌ Por debajo hay pérdidas.",
+
+profit:"✅ Por encima hay ganancias.",
+
+error:"⚠️ El precio debe ser mayor que el costo variable.",
+unit:"unidades",
+explain:`💡 ¿Cómo funciona?<br><br>
+El punto de equilibrio muestra cuántas ventas necesitas para cubrir todos tus costos.<br><br>
+🔴 Por debajo de este valor → tendrás pérdidas.<br>
+🟢 Por encima de este valor → comenzarás a obtener ganancias.`
+
+},
+
+
+
+fr:{
+
+title:"📊 Seuil de Rentabilité",
+
+subtitle:"Découvrez combien de ventes sont nécessaires pour éviter les pertes.",
+
+fixed:"🏢 Coûts fixes",
+
+fixedInfo:"Dépenses même sans ventes: loyer, salaires, énergie.",
+
+price:"💰 Prix de vente par unité",
+
+priceInfo:"Montant payé par le client.",
+
+variable:"📦 Coût variable par unité",
+
+variableInfo:"Coût pour produire ou acheter chaque unité.",
+
+calculate:"Calculer",
+
+waiting:"Le résultat apparaîtra ici...",
+
+loading:"Chargement...",
+
+
+summary:"📌 Résumé du calcul",
+
+margin:"📈 Marge de contribution:",
+
+units:"🛒 Vous devez vendre:",
+
+revenue:"💰 Chiffre nécessaire:",
+
+loss:"❌ En dessous: perte.",
+
+profit:"✅ Au-dessus: bénéfice.",
+
+error:"⚠️ Le prix doit être supérieur au coût variable.",
+unit:"unités",
+explain:`💡 Comment ça fonctionne ?<br><br>
+Le seuil de rentabilité indique combien de ventes sont nécessaires pour couvrir tous vos coûts.<br><br>
+🔴 En dessous de cette valeur → vous aurez une perte.<br>
+🟢 Au-dessus de cette valeur → vous commencerez à réaliser un bénéfice.`
+
+}
+
+};
+
+
+const supported=["pt","en","es","fr"];
+
+
+
+function aplicarIdioma(lang){
+
+let t=translations[lang] || translations.pt;
+
+
+document.querySelectorAll("[data-i18n]").forEach(el=>{
+
+let key=el.dataset.i18n;
+
+
+if(t[key]){
+
+el.innerHTML=t[key];
+
+}
+
+});
+
+
+localStorage.setItem("lang",lang);
+
+}
+
+
+
+
+/* =========================
+ FORMATAR KWANZA
+========================= */
+
+
+function formatarKz(valor){
+
+return valor.toLocaleString("pt-PT",{
+
+minimumFractionDigits:2,
+
+maximumFractionDigits:2
+
+})+" Kz";
+
+}
+
+
+
+
+/* =========================
+ CÁLCULO
+========================= */
+
+
+function calcular(){
+
+
+let lang=localStorage.getItem("lang") || "pt";
+
+let t=translations[lang];
+
+
+let fixos=parseFloat(
+document.getElementById("custosFixos").value
+);
+
+
+let preco=parseFloat(
+document.getElementById("precoVenda").value
+);
+
+
+let variavel=parseFloat(
+document.getElementById("custoVariavel").value
+);
+
+
+
+if(
+
+isNaN(fixos) ||
+
+isNaN(preco) ||
+
+isNaN(variavel) ||
+
+fixos<=0 ||
+
+preco<=0 ||
+
+variavel<0 ||
+
+preco<=variavel
+
+){
+
+
+document.getElementById("resultado").innerHTML=
+
+t.error;
+
+
+return;
+
+}
+
+
+
+
+// Margem de contribuição
+
+let margem = preco - variavel;
+
+
+
+// Quantidade necessária
+
+let unidades = Math.ceil(fixos / margem);
+
+
+
+// Receita no ponto de equilíbrio
+
+let receita = unidades * preco;
+
+
+
+document.getElementById("resultado").innerHTML=`
+
+<h3>${t.summary}</h3>
+
+<br>
+
+
+${t.margin}
+
+<br>
+
+<span class="highlight">
+
+${formatarKz(margem)}
+
+</span>
+
+
+<br><br>
+
+
+
+${t.units}
+
+<br>
+
+<span class="highlight">
+
+${unidades} unidades
+
+</span>
+
+
+<br><br>
+
+
+
+${t.revenue}
+
+<br>
+
+<span class="highlight">
+
+${formatarKz(receita)}
+
+</span>
+
+
+<br><br>
+
+
+<div class="status-box loss-box">
+
+<span class="dot red"></span>
+
+${t.loss}
+
+</div>
+
+<div class="status-box profit-box">
+
+<span class="dot green"></span>
+
+${t.profit}
+
+</div>
+
+`;
+}
+
+
+
+/* =========================
+ VOLTAR
+========================= */
+
+
+function voltar(){
+
+
+document.getElementById("loading").style.display="flex";
+
+
+setTimeout(()=>{
+
+
+window.location.href="free.html";
+
+
+},1500);
+
+
+}
+
+
+
+
+/* BOTÃO FÍSICO ANDROID */
+
+history.pushState(null,null,location.href);
+
+
+window.addEventListener("popstate",()=>{
+
+voltar();
+
+});
+
+
+
+
+/* INICIAR IDIOMA */
+
+
+window.onload=function(){
+
+
+let saved=localStorage.getItem("lang");
+
+
+let browser=(navigator.language || "pt")
+.substring(0,2);
+
+
+
+let lang="pt";
+
+
+if(saved && supported.includes(saved)){
+
+lang=saved;
+
+}
+
+else if(supported.includes(browser)){
+
+lang=browser;
+
+}
+
+
+aplicarIdioma(lang);
+
+
+};
+
+</script>
+    </body>
+        </html>

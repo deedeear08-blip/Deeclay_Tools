@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Preço de Venda</title>
+
+<style>
+    
+/* botão voltar */
+.back-btn{
+    position:relative;
+    left:15px;
+    top:10px;
+
+    width:44px;
+    height:44px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.15);
+
+    color:#cfe6ff;
+    font-size:18px;
+
+    cursor:pointer;
+    transition:.3s ease;
+    z-index:1000;
+}
+
+.back-btn:hover{
+    background:rgba(54,211,153,.15);
+    border-color:#36d399;
+    color:#36d399;
+    transform:scale(1.05);
+}
+
+/* loading */
+#loading{
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,.6);
+    backdrop-filter:blur(8px);
+
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    z-index:9999;
+    padding:20px;
+    text-align:center;
+}
+
+.spinner{
+    width:60px;
+    height:60px;
+    border:5px solid rgba(255,255,255,.2);
+    border-top:5px solid #36d399;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+#loading p{
+    margin-top:15px;
+    color:#cfe6ff;
+    font-size:14px;
+}
+
+/* animação */
+@keyframes spin{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+}
+
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#08121f,#0f2a44,#123b5a);
+    color:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-start; /* em vez de center */
+
+    min-height:100vh;
+    padding:30px 20px;
+}
+
+/* Container */
+.box{
+    width:100%;
+    max-width:480px; /* em vez de 520px */
+    background:rgba(0,0,0,.35);
+    padding:30px;
+    border-radius:18px;
+    border:1px solid rgba(255,255,255,.08);
+}
+
+/* Título */
+h1{
+    text-align:center;
+    color:#ffd54f;
+    font-size:clamp(20px,5vw,28px);
+    margin-bottom:10px;
+}
+
+/* Texto */
+.motivacao{
+    text-align:center;
+    font-size:clamp(12px,3.5vw,14px);
+    color:#cfe6ff;
+    margin-bottom:20px;
+    opacity:.85;
+    line-height:1.5;
+}
+
+/* Inputs */
+input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    font-size:16px;
+}
+
+/* Botão */
+button{
+    width:100%;
+    padding:14px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:#36d399;
+    color:#000;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#22c55e;
+}
+
+/* Resultado */
+.result{
+    margin-top:20px;
+    padding:15px;
+    background:rgba(255,255,255,.06);
+    border-radius:12px;
+    line-height:1.8;
+    font-size:15px;
+    word-break:break-word;
+}
+
+/* Badge */
+.badge{
+    display:inline-block;
+    padding:6px 12px;
+    margin-top:10px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.low{
+    background:#ef4444;
+}
+
+.medium{
+    background:#f59e0b;
+}
+
+.high{
+    background:#22c55e;
+}
+
+/* Tablets */
+@media (max-width:768px){
+    .box{
+        max-width:500px;
+    }
+}
+
+/* Telemóveis */
+@media (max-width:680px){
+    body{
+        padding:25px 16px;
+    }
+
+    .box{
+        max-width:100%;
+        padding:26px 20px;
+        border-radius:18px;
+    }
+
+    input,
+    button{
+        font-size:15px;
+    }
+
+    .result{
+        font-size:14px;
+    }
+}
+
+/* Telemóveis muito pequenos */
+@media (max-width:360px){
+    body{
+        padding:20px 12px;
+    }
+
+    .box{
+        padding:20px 16px;
+    }
+
+    h1{
+        font-size:20px;
+    }
+
+    input,
+    button{
+        font-size:14px;
+        padding:11px;
+    }
+
+    .badge{
+        font-size:12px;
+        padding:5px 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<div class="back-btn" onclick = "goback()">⬅</div>
+<h1 id="title">🏷️ Preço de Venda</h1>
+<p class="motivacao" id="motivacao">
+Descubra o preço ideal e maximize o seu lucro em segundos.
+</p>
+<input type="number" id="custo">
+<input type="number" id="quantidade">
+<input type="number" id="despesas">
+<input type="number" id="lucro">
+<input type="number" id="qtdVenda">
+
+<button onclick="calcular()" id="btn">Calcular</button>
+
+<div class="result" id="resultado">Resultado aparecerá aqui...</div>
+</div>
+<div id="loading">
+    <div class="spinner"></div>
+    <p data-i18n="loading">Processando...</p>
+</div>
+</div>
+
+<script>
+    function goback(){
+
+    document.getElementById("loading").style.display = "flex";
+
+    setTimeout(function(){
+        window.location.href = "free.html";
+    }, 1500);
+}
+    /* ================= TRADUÇÕES ================= */
+const t = {
+pt:{
+title:"🏷️ Preço de Venda",
+cost:"Custo total (Kz)",
+quantity:"Quantidade comprada",
+expenses:"Despesas extras",
+profit:"Lucro (%)",
+sellQty:"Quantidade a vender",
+btn:"Calcular",
+result:"Resultado aparecerá aqui...",
+low:"🔴 Lucro Baixo",
+medium:"🟡 Lucro Médio",
+high:"🟢 Lucro Alto",
+error:"⚠️ Preencha corretamente os campos.",
+errorQty:"⚠️ Quantidade inválida.",
+errorProfit:"⚠️ Lucro deve estar entre 0% e 100%.",
+motivation:"Descubra o preço ideal e maximize o seu lucro em segundos.",
+
+labels:{
+costUnit:"📦 Custo unitário:",
+profitUnit:"💰 Lucro unitário:",
+finalPrice:"🏷️ Preço final:",
+revenue:"💵 Receita:",
+totalProfit:"🏆 Lucro total:",
+margin:"📊 Margem:"
+}
+},
+
+en:{
+title:"🏷️ Selling Price",
+cost:"Total cost (Kz)",
+quantity:"Quantity purchased",
+expenses:"Extra expenses",
+profit:"Profit (%)",
+sellQty:"Quantity to sell",
+btn:"Calculate",
+result:"Result will appear here...",
+low:"🔴 Low Profit",
+medium:"🟡 Medium Profit",
+high:"🟢 High Profit",
+error:"⚠️ Fill all fields correctly.",
+errorQty:"⚠️ Invalid quantity.",
+errorProfit:"⚠️ Profit must be between 0% and 100%.",
+motivation:"Discover the ideal price and maximize your profit in seconds.", 
+
+labels:{
+costUnit:"📦 Unit cost:",
+profitUnit:"💰 Unit profit:",
+finalPrice:"🏷️ Final price:",
+revenue:"💵 Revenue:",
+totalProfit:"🏆 Total profit:",
+margin:"📊 Margin:"
+}
+},
+
+es:{
+title:"🏷️ Precio de Venta",
+cost:"Costo total",
+quantity:"Cantidad comprada",
+expenses:"Gastos extra",
+profit:"Ganancia (%)",
+sellQty:"Cantidad a vender",
+btn:"Calcular",
+result:"Resultado aquí...",
+low:"🔴 Bajo",
+medium:"🟡 Medio",
+high:"🟢 Alto",
+error:"⚠️ Complete los campos.",
+errorQty:"⚠️ Cantidad inválida.",
+errorProfit:"⚠️ Ganancia debe estar entre 0% y 100%.",
+motivation:"Descubre el precio ideal y maximiza tus ganancias en segundos.",
+labels:{
+costUnit:"📦 Costo unitario:",
+profitUnit:"💰 Ganancia:",
+finalPrice:"🏷️ Precio final:",
+revenue:"💵 Ingresos:",
+totalProfit:"🏆 Ganancia total:",
+margin:"📊 Margen:"
+}
+},
+
+fr:{
+title:"🏷️ Prix de vente",
+cost:"Coût total",
+quantity:"Quantité achetée",
+expenses:"Dépenses",
+profit:"Profit (%)",
+sellQty:"Quantité à vendre",
+btn:"Calculer",
+result:"Résultat ici...",
+low:"🔴 Faible",
+medium:"🟡 Moyen",
+high:"🟢 Élevé",
+error:"⚠️ Remplissez les champs.",
+errorQty:"⚠️ Quantité invalide.",
+errorProfit:"⚠️ Profit doit être entre 0% et 100%.",
+motivation:"Découvrez le prix idéal et maximisez vos profits en quelques secondes.",
+
+labels:{
+costUnit:"📦 Coût unitaire:",
+profitUnit:"💰 Profit:",
+finalPrice:"🏷️ Prix final:",
+revenue:"💵 Revenu:",
+totalProfit:"🏆 Profit total:",
+margin:"📊 Marge:"
+}
+}
+};
+
+let lang = localStorage.getItem("lang") || "pt";
+
+/* ================= FORMATADOR ================= */
+function formatarKz(valor){
+    return new Intl.NumberFormat('pt-PT', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    }).format(valor) + " Kz";
+}
+
+/* ================= APLICAR IDIOMA ================= */
+function setLang(l){
+    lang = l;
+    localStorage.setItem("lang", lang);
+
+    const tr = t[l];
+
+    document.getElementById("title").innerText = tr.title;
+    document.getElementById("btn").innerText = tr.btn;
+
+    document.getElementById("custo").placeholder = tr.cost;
+    document.getElementById("quantidade").placeholder = tr.quantity;
+    document.getElementById("despesas").placeholder = tr.expenses;
+    document.getElementById("lucro").placeholder = tr.profit;
+    document.getElementById("qtdVenda").placeholder = tr.sellQty;
+    document.getElementById("motivacao").innerText = tr.motivation;
+
+    document.getElementById("resultado").innerText = tr.result;
+}
+
+/* ================= CALCULAR ================= */
+function calcular(){
+
+    const tr = t[lang];
+
+    const custo = parseFloat(document.getElementById("custo").value);
+    const qtd = parseFloat(document.getElementById("quantidade").value);
+    const despesas = parseFloat(document.getElementById("despesas").value) || 0;
+    const lucro = parseFloat(document.getElementById("lucro").value);
+    const venda = parseFloat(document.getElementById("qtdVenda").value) || qtd;
+
+    const res = document.getElementById("resultado");
+
+    /* validações */
+    if(
+        isNaN(custo) || isNaN(qtd) || isNaN(lucro) ||
+        custo <= 0 || qtd <= 0
+    ){
+        res.innerHTML = tr.error;
+        return;
+    }
+
+    if(lucro < 0 || lucro > 100){
+        res.innerHTML = tr.errorProfit;
+        return;
+    }
+
+    if(venda > qtd){
+        res.innerHTML = tr.errorQty;
+        return;
+    }
+
+    /* cálculo */
+    const investimento = custo + despesas;
+    const custoUnit = investimento / qtd;
+
+    const lucroUnit = custoUnit * (lucro / 100);
+    const preco = custoUnit + lucroUnit;
+
+    const receita = preco * venda;
+    const lucroTotal = lucroUnit * venda;
+
+    const margem = (lucroUnit / preco) * 100;
+
+    /* status */
+    let status = "";
+    let classe = "";
+
+    if(margem <= 20){
+        status = tr.low;
+        classe = "low";
+    } else if(margem <= 50){
+        status = tr.medium;
+        classe = "medium";
+    } else {
+        status = tr.high;
+        classe = "high";
+    }
+
+    const L = tr.labels;
+
+    /* RESULTADO TRADUZIDO */
+    res.innerHTML = `
+        ${L.costUnit} ${formatarKz(custoUnit)}<br>
+        ${L.profitUnit} ${formatarKz(lucroUnit)}<br>
+        ${L.finalPrice} ${formatarKz(preco)}<br>
+        <hr>
+        ${L.revenue} ${formatarKz(receita)}<br>
+        ${L.totalProfit} ${formatarKz(lucroTotal)}<br>
+        ${L.margin} ${margem.toFixed(2)}%<br><br>
+
+        <span class="badge ${classe}">${status}</span>
+    `;
+}
+
+/* INIT */
+setLang(localStorage.getItem("lang") || "pt");
+
+</script>
+
+</body>
+</html>

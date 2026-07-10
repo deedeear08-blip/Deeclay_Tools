@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Deeclay Tools</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+
+body{
+
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#06192e;
+
+}
+
+
+
+/* CONTAINER */
+
+.logo-screen{
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+}
+
+
+
+/* QUADRADO DO ÍCONE */
+
+.icon-box{
+
+    width:180px;
+    height:180px;
+
+    border-radius:35px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border:4px solid transparent;
+
+    background:
+
+    linear-gradient(#09243a,#09243a) padding-box,
+
+    linear-gradient(135deg,#008cff,#22ff88) border-box;
+
+
+    box-shadow:
+
+    0 0 25px #008cff,
+
+    0 0 45px rgba(34,255,136,.6);
+
+}
+
+
+
+/* SACO */
+
+.money{
+
+    font-size:100px;
+
+    filter:
+    drop-shadow(0 0 15px #ffd700);
+
+
+    animation:float 2s infinite ease-in-out;
+
+}
+
+
+
+/* PROCESSAMENTO SIMPLES */
+
+.lines{
+
+    margin-top:20px;
+
+    width:90px;
+
+}
+
+
+.lines div{
+
+    height:5px;
+
+    background:#54dfff;
+
+    border-radius:10px;
+
+    margin:6px auto;
+
+
+    box-shadow:
+
+    0 0 12px #54dfff;
+
+
+    animation:loading 1.5s infinite;
+
+}
+
+
+
+.lines div:nth-child(1){
+
+    width:80px;
+
+    animation-delay:0s;
+
+}
+
+
+.lines div:nth-child(2){
+
+    width:60px;
+
+    animation-delay:.2s;
+
+}
+
+
+.lines div:nth-child(3){
+
+    width:40px;
+
+    animation-delay:.4s;
+
+}
+
+
+
+/* NOME */
+
+.name{
+
+    margin-top:25px;
+
+    font-size:48px;
+
+    font-weight:bold;
+
+    color:white;
+
+
+    text-shadow:
+
+    0 0 15px rgba(255,255,255,.5);
+
+}
+
+
+
+/* TOOLS */
+
+.tools{
+
+    margin-top:0px;
+
+    font-size:25px;
+
+    font-weight:bold;
+
+    color:#00ff66;
+
+    text-align:center;
+
+
+    text-shadow:
+
+    0 0 15px #00ff66;
+
+}
+
+
+
+/* ANIMAÇÕES */
+
+
+@keyframes float{
+
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+}
+
+
+
+@keyframes loading{
+
+
+0%,100%{
+
+opacity:.3;
+
+transform:scaleX(.7);
+
+}
+
+
+50%{
+
+opacity:1;
+
+transform:scaleX(1);
+
+}
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="logo-screen">
+
+
+<div class="icon-box">
+
+<div class="money">
+
+💰
+
+</div>
+
+</div>
+
+
+
+<div class="lines">
+
+<div></div>
+
+<div></div>
+
+<div></div>
+
+</div>
+
+
+
+<div class="name">
+
+Deeclay
+
+</div>
+
+
+
+<div class="tools">
+
+Tools
+
+</div>
+
+
+
+</div>
+
+
+
+
+<script>
+
+// Abrir services.html depois de 4 segundos
+
+setTimeout(function(){
+
+    window.location.href="servicos.html";
+
+},4000);
+
+
+</script>
+
+
+</body>
+
+</html>
